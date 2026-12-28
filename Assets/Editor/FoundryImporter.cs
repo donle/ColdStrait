@@ -26,15 +26,33 @@ namespace Strait.Editor
                 chips[6]="8D3126";chips[7]="D4422F";chips[8]="F27E4E";chips[12]="FFAA71";
                 chips[2]="625950";chips[3]="988B78";chips[4]="DAC8A2";
             }
-            var map=new Texture2D(32,16,TextureFormat.RGBA32,false) {name=label+" paint",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-            var glow=new Texture2D(32,16,TextureFormat.RGBA32,false) {name=label+" optics",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-            for(int i=0;i<32;i++) for(int j=0;j<16;j++) {
+            const int tile=160;
+            var map=new Texture2D(8*tile,4*tile,TextureFormat.RGBA32,true) {name=label+" paint",filterMode=FilterMode.Trilinear,wrapMode=TextureWrapMode.Clamp};
+            var glow=new Texture2D(8,4,TextureFormat.RGBA32,false) {name=label+" optics",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+            var pixels=new Color32[map.width*map.height];
+            var rng=new System.Random(208);
+            for(int i=0;i<32;i++) {
                 var c=Palette.Hex(chips[i]);
-                map.SetPixel(i,j,(c*(.58f+.032f*j)).Opacity(1));
-                glow.SetPixel(i,j,i>=12 && i<=14 ? c : new Color(0,0,0));
+                int bx=i%8*tile,by=i/8*tile;
+                bool enamel=i>=1&&i<=9;
+                glow.SetPixel(i%8,i/8,i>=12 && i<=14 ? c : new Color(0,0,0));
+                for(int y=0;y<tile;y++)for(int x=0;x<tile;x++){
+                    float grit=.82f+.21f*Mathf.PerlinNoise(x*.085f+i*17,y*.087f)+(float)rng.NextDouble()*.13f;
+                    if(enamel && (y%21==0 || x%32==0))grit*=.91f;
+                    if(enamel && (y%21==1 || x%32==1))grit*=1.065f;
+                    pixels[(by+y)*map.width+bx+x]=(c*grit).Opacity(1);
+                }
+                if(enamel)for(int scratch=0;scratch<125;scratch++){
+                    int px=bx+rng.Next(4,tile-6), py=by+rng.Next(4,tile-5);
+                    for(int k=0;k<rng.Next(1,6);k++) {
+                        int idx=(py+k/3)*map.width+px+k;
+                        pixels[idx]=Color.Lerp(pixels[idx],scratch%2==0?Palette.Dark:Palette.Silver,.45f);
+                    }
+                }
             }
-            map.Apply();glow.Apply();
+            map.SetPixels32(pixels);map.Apply();glow.Apply();
             var mat=new Material(GraphicsSettings.currentRenderPipeline.defaultMaterial){name=label, enableInstancing=true};
+            mat.color=new Color(.785f,.813f,.84f);
             mat.SetTexture("_BaseMap",Persist(map,label+"Paint.asset"));
             mat.SetTexture("_EmissionMap",Persist(glow,label+"Optics.asset"));
             mat.EnableKeyword("_EMISSION");
@@ -66,11 +84,16 @@ namespace Strait.Editor
                         for(int t=0;t< len;t+=3){
                             for(int k=0;k<3;k++) pos[t+k]=raw[input.ReadInt32()];
                             int chip=input.ReadByte();
-                            for(int k=0;k<3;k++) {
-                                int ix=t+k;indexes[ix]=ix;
-                                // Subtle contact darkening on lower faces.
-                                float exposure=Mathf.Clamp01((pos[ix].y+origin.y)*.87f);
-                                uv[ix]=new Vector2((chip+.5f)/32,(6.5f+exposure*7.4f)/16);
+                            // Blender Z up -> Unity Y up is a reflection. Restore outward winding.
+                            (pos[t+1],pos[t+2])=(pos[t+2],pos[t+1]);
+                            Vector3 n=Vector3.Cross(pos[t+1]-pos[t],pos[t+2]-pos[t]);
+                            n=new Vector3(Mathf.Abs(n.x),Mathf.Abs(n.y),Mathf.Abs(n.z));
+                            for(int k=0;k<3;k++){
+                                int ix=t+k;indexes[ix]=ix;var v=pos[ix]+origin;
+                                // Box-projected chip wear without seams across coplanar triangles.
+                                float x=n.x>Mathf.Max(n.y,n.z)?v.z:v.x;
+                                float y=n.y>Mathf.Max(n.x,n.z)?v.z:v.y-2;
+                                uv[ix]=new Vector2((chip%8+.5f+x*.108f)/8,(chip/8+.5f+y*.097f)/4);
                             }
                         }
                         var obj=new GameObject(part,typeof(MeshFilter),typeof(MeshRenderer));

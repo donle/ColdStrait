@@ -115,6 +115,35 @@ def cannon(x,y,z,r,d):
 def armour():
     start('Lancer')
     chassis(2.48,3.78,.84)
+    # Armoured return rollers, hydraulic towing eyes and spaced side armour.
+    for s in (-1,1):
+        for j in range(5):
+            y=(j-2)*.705
+            box(s*1.205,y,.856,.235,.627,.333,deep if j in (1,3) else metal,.034,.92,cut=.071)
+            box(s*1.327,y,.863,.044,.514,.192,team if j in (1,3) else steel,.012)
+            for v in (-.19,.19):
+                tube((s*1.326,y+v,.87),(s*1.376,y+v,.87),.032,iron,6,cap=ivory)
+        for j in range(4):
+            y=-1.213+j*.81
+            box(s*1.02,y,1.006,.283,.77,.206,steel,.026,.83,cut=.048)
+            for k in range(3):
+                box(s*1.022,y+(k-1)*.189,1.122,.18,.092,.032,dark,.008)
+        for j in range(3):
+            box(s*(.285+j*.205),1.538,1.138,.188,.504,.229,team if j==1 else dark,.035,.84,-.129)
+        tube((s*.574,1.71,.593),(s*.574,1.939,.593),.096,iron,10,cap=gold)
+        box(s*.924,1.677,1.045,.372,.299,.235,ink,.036)
+        box(s*.924,1.835,1.059,.277,.044,.12,lamp,.012)
+        for m in (-1,1):
+            box(s*.916+m*.076,1.87,1.059,.021,.024,.144,dark,.004)
+        pipe([(s*.977,-.767,1.128),(s*1.089,-1.574,1.127),(s*.468,-1.81,1.176)],.034,gold)
+        for j in range(5):
+            y=(j-2)*.756
+            for k in range(5):
+                th=k*2*pi/5
+                tube((s*1.245,y+.172*cos(th),.39+.172*sin(th)),(s*1.282,y+.172*cos(th),.39+.172*sin(th)),.025,light,6)
+    box(0,1.735,.791,1.487,.177,.22,ink,.025)
+    for j in range(12):box(-.623+j*.113,1.822,.793,.047,.065,.158,steel,.009)
+    for j in range(7):box(-.528+j*.176,1.912,.317,.13,.136,.235,rim,.026)
     drum(0,.06,1.20,.91,.16,ink,20)
     part('Turret',(0,.04,1.31))
     box(0,0,1.58,1.99,1.89,.58,team,.085,.78,-.13,edge=bright,cut=.41)
@@ -129,6 +158,24 @@ def armour():
     box(.31,.09,2,.39,.43,.22,dark,.032,.91)
     box(.31,.303,2.03,.3,.056,.113,ice,.01)
     box(0,.804,1.57,.71,.57,.43,iron,.061,.91)
+    # Rear basket, rangefinder, smoke launchers and shielded coaxial mount.
+    for s in (-1,1):
+        for i in range(3):
+            x=s*(.471+i*.124)
+            tube((x,.394,1.818),(x+s*.091,.631,2.012),.065,rim,10,cap=black)
+            tube((x+s*.079,.598,1.983),(x+s*.083,.61,1.993),.067,ivory,10)
+        for y in (-.42,-.19,.04):drum(s*.628,y,1.937,.036,.036,ink,7)
+        box(.51*s,-.821,1.952,.397,.393,.242,olive,.042)
+        box(.51*s,-.819,1.958,.065,.412,.263,dark,.013)
+    pipe([(-.757,-.927,1.787),(-.716,-1.223,1.832),(.716,-1.223,1.832),(.757,-.927,1.787)],.041,iron)
+    drum(-.29,-.192,2.02,.099,.195,ink,12)
+    box(-.302,-.017,2.267,.176,.466,.172,iron,.026,.92)
+    box(-.489,-.139,2.26,.184,.296,.223,olive,.013)
+    tube((-.288,.017,2.282),(-.288,.922,2.282),.039,ink,10)
+    for n in range(5):tube((-.288,.223+n*.113,2.282),(-.288,.28+n*.113,2.282),.054,metal,9)
+    box(-.286,.196,2.312,.423,.043,.223,team,.016)
+    box(.342,.231,2.11,.351,.169,.153,metal,.025)
+    box(.342,.324,2.115,.263,.033,.098,ice,.011)
     bolts(0,.8,1.79,.47)
     part('Barrel',(0,.04,1.31));cannon(0,.92,1.57,.149,2.41)
     finish()
@@ -373,7 +420,7 @@ def scenery():
     for i in range(5):box((i-2)*.56,0,1.199,.287,.47,.09,rust,.015)
     finish()
 # Export data from exactly the same vertices Blender renders. Unity uses x, z, y.
-# Reversing the coordinate handedness gives clockwise fronts in Unity.
+# The Unity importer reverses triangle winding after the axis swap.
 models={}
 def finish():
     group=bpy.data.collections.new(name); scene.collection.children.link(group)
