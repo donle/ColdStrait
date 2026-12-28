@@ -34,7 +34,8 @@ namespace Strait
             }
             return false;
         }
-        public Skirmish() {
+        public Skirmish(Transform scenery=null) {
+            grid.AddScenery(scenery);
             for(int s=0;s<2;s++){
                 int m=s==0?-1:1;
                 headquarters[s]=Spawn(Kind.Bastion,s,new Vector2(m*32,m*16));
@@ -45,6 +46,9 @@ namespace Strait
                 Spawn(Kind.Kite,s,new Vector2(m*21,m*14));
             }
             Spawn(Kind.Foundry,1,new Vector2(24,20));
+            Spawn(Kind.Barracks,1,new Vector2(40,22));
+            Spawn(Kind.Rifle,0,new Vector2(-28,-11));
+            Spawn(Kind.Grenadier,0,new Vector2(-27,-12.4f));
             Spawn(Kind.Dynamo,1,new Vector2(35,24));
             Spawn(Kind.Sentry,1,new Vector2(22,10));
             Spawn(Kind.Sentry,1,new Vector2(29,25));
@@ -81,6 +85,7 @@ namespace Strait
         }
         public string Need(Kind k) {
             if(k==Kind.Foundry && Count(Kind.Dynamo)==0)return "需要涡轮电站";
+            if(k.Infantry())return Count(Kind.Barracks)==0?"需要前沿兵营":null;
             if(k.Info().speed>0 && k!=Kind.Mule && Count(Kind.Foundry)==0)return "需要战车厂";
             if(k==Kind.Volley && Count(Kind.Relay)==0)return "需要脉冲雷达";
             if(k==Kind.Mule && Count(Kind.Smelter)==0)return "需要熔炼厂";
@@ -88,7 +93,7 @@ namespace Strait
         }
         public string Invalid(Kind k, Vector2 p) {
             float r=k.Info().radius;
-            if(Mathf.Abs(p.x)>Grid.X-r || Mathf.Abs(p.y)>Grid.Z-r || Grid.Rock(p,r+.65f) || p.magnitude<r+4)return "地形阻挡";
+            if(Mathf.Abs(p.x)>Grid.X-r || Mathf.Abs(p.y)>Grid.Z-r || Grid.Rock(p,r+.65f) || grid.Occupied(p,r-.26f) || p.magnitude<r+4)return "地形阻挡";
             foreach(var v in Fields)if(Vector2.Distance(p,v)<r+3.3f)return "保留矿区通道";
             bool linked=false;
             foreach(var u in units) {
@@ -168,10 +173,11 @@ namespace Strait
             }
             if(queue.Count>0){
                 var k=queue.Peek();
-                var site=Closest(Vector2.zero,0,k==Kind.Mule?Kind.Smelter:Kind.Foundry);
+                var producer=k.Infantry()?Kind.Barracks:k==Kind.Mule?Kind.Smelter:Kind.Foundry;
+                var site=Closest(Vector2.zero,0,producer);
                 if(site!=null && Need(k)==null){
-                    progress+=dt*(Low()?.3f:1)*(1+.26f*Mathf.Clamp(Count(Kind.Foundry)-1,0,3))/k.Info().seconds;
-                    if(progress>=1){Deploy(queue.Dequeue(),site);progress=0;Note(k.Info().name+"已出厂");}
+                    progress+=dt*(Low()?.3f:1)*(1+.26f*Mathf.Clamp(Count(producer)-1,0,3))/k.Info().seconds;
+                    if(progress>=1){Deploy(queue.Dequeue(),site);progress=0;Note(k.Info().name+(k.Infantry()?"已就绪":"已出厂"));}
                 }
             }
             Enemy(dt);Separate(dt);Projectiles(dt);
@@ -179,10 +185,12 @@ namespace Strait
             else if(!headquarters[1].alive)phase=Phase.Victory;
         }
         void Deploy(Kind k,Troop site){
-            Vector2 p=grid.Spawn(site.pos+Vector2.down*(site.spec.radius+1.75f));
+            Vector2 p=grid.Spawn(site.pos+Vector2.down*(site.spec.radius+(k.Infantry()?1.13f:1.75f)));
+            if(site.side==0 && p.y<-26 && !grid.Free(p+Vector2.right*2))
+                p=grid.Spawn(site.pos+Vector2.right*(site.spec.radius+1.85f));
             var t=Spawn(k,site.side,p);t.heading=t.aim=180;
             if(k!=Kind.Mule)t.Go(site.side==0?(rally??(p+new Vector2(5,-3))):new Vector2(17,9),true);
-            fx?.Invoke(ActionFx.Build,p,k);
+            if(site.side==0 || t.visible)fx?.Invoke(ActionFx.Build,p,k);
         }
         void Enemy(float dt){
             cpu-=dt;waveTime-=dt;
@@ -192,6 +200,10 @@ namespace Strait
                 var mine=Closest(Vector2.zero,1,Kind.Smelter);
                 if(mine!=null && Count(Kind.Mule,1)==0 && funds[1]>=430){Deploy(Kind.Mule,mine);funds[1]-=430;}
                 Kind k=(waves>=1&&aiOrders%5==4)?Kind.Volley:(aiOrders%3==0?Kind.Kite:Kind.Lancer);
+                var post=Closest(Vector2.zero,1,Kind.Barracks);
+                if(post!=null && (factory==null || aiOrders%6==5)){
+                    factory=post;k=waves==0?Kind.Rifle:Kind.Grenadier;
+                }
                 if(factory!=null && !Low(1) && funds[1]>=k.Info().price){
                     funds[1]-=k.Info().price;Deploy(k,factory);aiOrders++;cpu=waves>=2?10:13;
                 }
@@ -259,6 +271,8 @@ namespace Strait
                     if(v.side==s.source.side||!v.alive)continue;
                     if(v!=s.victim && (s.source.kind!=Kind.Volley || Vector2.Distance(s.end,v.pos)>3.95f))continue;
                     int d=s.source.spec.damage;
+                    if(s.source.kind==Kind.Rifle && !v.kind.Infantry())d/=3;
+                    if(s.source.kind==Kind.Grenadier)d=v.kind.Infantry()?d/2:d*3/2;
                     if(v!=s.victim)d/=2;
                     if(v.building && s.source.kind==Kind.Volley)d+=d/2;
                     v.hp-=d;v.hit=.13f;

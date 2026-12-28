@@ -183,7 +183,7 @@ PlayerSettings:
   androidMinAspectRatio: 1
   applicationIdentifier:
     Android: com.UnityTechnologies.URPBlank
-    Standalone: com.Unity-Technologies.URP-Blank
+    Standalone: local.coldstrait.skirmish
     iPhone: com.Unity-Technologies.URP-Blank
   buildNumber:
     Standalone: 0

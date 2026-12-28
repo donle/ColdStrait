@@ -1,4 +1,4 @@
-"""Generate the albedo of Basin 09 from field functions. No textures as inputs."""
+"""Generate the albedo and tangent-space normal field of Basin 09 from field functions. No textures as inputs."""
 import os
 import numpy as np
 from PIL import Image
@@ -17,6 +17,7 @@ Z=-X.T
 fine=octave(2048)
 mist=(octave(16)*.46+octave(33)*.31+octave(83)*.28+octave(168)*.19+octave(640)*.176+fine*.103)
 rough=octave(380)*.39+fine*.72+octave(896)*.82
+relief=.25*fine+.44*rough+.97*mist
 green=octave(13)*.62+mist*.62
 rgb=mix([103,113,79],[181,161,123],green*.72+.52)
 rgb=mix(rgb,[75,94,63],np.maximum(0,-green-.3)+.09*rough)
@@ -32,6 +33,8 @@ for s in (-1,1):
     slab=octave(44)*6+fine*7+mist*7+rough*4
     joint=np.minimum(abs(bx%2.72-1.36),abs(bz%2.72-1.36))
     slab+=-30*thin(joint,.01)+14*thin(joint-.076,.011)
+    factor=np.clip(.91-inset*1.8+mist*.72,0,1)
+    relief=relief*(1-factor)+factor*(.11*rough+.065*fine-.89*thin(joint,.013))
     base=np.array([141,140,127],dtype='f')+slab[...,None]
     base=mix(base,[210,182,104],thin(inset+.4,.069)*(.67+fine*.44))
     rgb=mix(rgb,base,.91-inset*1.8+mist*.72)
@@ -40,6 +43,8 @@ for a,b,width in [(u,v,2.26),(Z*.964+X*.267,other,1.78)]:
     rgb=mix(rgb,[173,152,116],(width+1.45-b)*.58+mist*.28+rough*.06)
     gravel=rough*6+mist*9+octave(152)*3
     gravel+=thin(b-width*.58,.23)*(-10+fine*6)-thin(b-width*.27,.2)*8
+    factor=np.clip((width-b)*6+rough*.293+.68+mist*.69,0,1)
+    relief=relief*(1-factor)+factor*(.16*rough+.1*fine-.23*thin(b-width*.58,.23)-.18*thin(b-width*.27,.2))
     road=np.array([98,98,88],dtype='f')+gravel[...,None]
     road=mix(road,[204,186,128],thin(b,.049)*((a%3.83)<1.67)*(.61+fine*.39))
     road=mix(road,[201,200,173],thin(b-width+.223,.053)*(.59+fine*.29))
@@ -61,3 +66,11 @@ rgb=mix(rgb,[190,172,132],(shore+2.86)*.46)
 rgb=mix(rgb,water,shore*1.13+.22)
 rgb+=(fine*3.8)[...,None]
 Image.fromarray(np.clip(rgb,0,255).astype('uint8')).save(os.path.join(os.path.dirname(__file__),'../Assets/Resources/Ground/Basin.png'))
+
+# Positive green points north. Rows in the output file run south.
+factor=np.clip(shore*1.13+.22,0,1)
+relief=relief*(1-factor)+factor*(.28*np.sin(X*3+Z*9+mist*2)+.24*mist)
+slope_south,slope_east=np.gradient(relief)
+tangent=np.stack([-slope_east,slope_south,np.ones_like(relief)],axis=-1)
+tangent/=np.linalg.norm(tangent,axis=2,keepdims=True)
+Image.fromarray(np.rint(127.5*(tangent+1)).astype('uint8')).save(os.path.join(os.path.dirname(__file__),'../Assets/Resources/Ground/BasinNormal.png'))

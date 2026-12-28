@@ -11,15 +11,11 @@ namespace Strait
         public sealed class Model
         {
             public GameObject root;
-            public Transform turret,barrel,rotor,cargo,ring;
+            public Transform turret,barrel,rotor,cargo,ring,left,right,shinL,shinR;
             public Renderer[] surfaces;
-            public bool flashing;
+
         }
-        sealed class Spark {
-            public Transform tr;
-            public Vector3 velocity;
-            public float life,max,size;
-        }
+        readonly FieldFx effects;
         readonly Transform root;
         readonly Material signal,red,shadow,cover;
         readonly MaterialPropertyBlock paint=new();
@@ -29,8 +25,6 @@ namespace Strait
         readonly Dictionary<Troop,Model> models=new();
         readonly List<Troop> remove=new();
         readonly List<Transform> shells=new();
-        readonly Spark[] pool=new Spark[200];
-        int ptr;
         float reveal;
         GameObject ghost;
         Kind showing;
@@ -57,18 +51,15 @@ namespace Strait
             pointer=Circle(root,1,Gold,.108f);
             pointer.gameObject.SetActive(false);
             territory=Circle(root,4.23f,Gold,.131f);
-            for(int i=0;i<pool.Length;i++){
-                var o=Solid("Particle");o.gameObject.SetActive(false);
-                pool[i]=new Spark{tr=o};
-            }
+            effects=new FieldFx(parent);
         }
         public void Dispose(){
-            Object.Destroy(cover);Object.Destroy(veil);Object.Destroy(shadow.GetTexture("_BaseMap"));Object.Destroy(shadow);
+            effects.Dispose();Object.Destroy(cover);Object.Destroy(veil);Object.Destroy(shadow.GetTexture("_BaseMap"));Object.Destroy(shadow);
         }
         public void Clear(){
             foreach(var m in models.Values)Object.Destroy(m.root);
             models.Clear();System.Array.Clear(surveyed,0,surveyed.Length);reveal=0;
-            foreach(var s in pool){s.life=0;s.tr.gameObject.SetActive(false);}
+            effects.Clear();
             if(ghost)Object.Destroy(ghost);
             foreach(var t in shells)t.gameObject.SetActive(false);
             pulse=0;
@@ -123,6 +114,7 @@ namespace Strait
         }
         Model Add(Troop u){
             var go=Make(u.kind);var t=go.transform;var m=new Model{root=go,turret=t.Find("Turret"),barrel=t.Find("Turret/Barrel"),
+                left=t.Find("Left"),right=t.Find("Right"),shinL=t.Find("Left/LeftCalf"),shinR=t.Find("Right/RightCalf"),
                 rotor=t.Find("Rotor"),cargo=t.Find("Cargo"),surfaces=go.GetComponentsInChildren<Renderer>()};
             if(u.side==1)foreach(var r in m.surfaces)r.sharedMaterial=red;
             Flat(t,"Contact",u.spec.radius*3.48f,.033f,shadow);
@@ -144,12 +136,13 @@ namespace Strait
             veil.SetPixels32(pixels);veil.Apply(false);
         }
         public void Sync(Skirmish s,Troop hover,float dt){
+            effects.Update(s,dt);
             reveal-=dt;
             if(reveal<=0){Fog(s);reveal=.18f;}
             foreach(var pair in models)if(!pair.Key.alive){Object.Destroy(pair.Value.root);remove.Add(pair.Key);}
             foreach(var k in remove)models.Remove(k);remove.Clear();
             foreach(var u in s.units){
-                if(!u.alive)continue;
+                if(!u.alive || (!u.visible && s.phase==Phase.Briefing))continue;
                 if(!models.TryGetValue(u,out var m))m=Add(u);
                 if(m.root.activeSelf!=u.visible)m.root.SetActive(u.visible);
                 if(!u.visible)continue;
@@ -161,16 +154,21 @@ namespace Strait
                 m.ring.gameObject.SetActive(u.selected||u==hover);
                 if(m.rotor&&!u.constructing&&!s.Low(u.side))m.rotor.Rotate(0,dt*53,0);
                 if(m.turret)m.turret.rotation=Quaternion.Euler(0,u.aim,0);
+                if(m.left && m.right){
+                    float step=Mathf.Sin(4.16f*u.travel)*u.motion;
+                    m.left.localRotation=Quaternion.Euler(step*25-4,0,0);
+                    m.right.localRotation=Quaternion.Euler(-step*25-4,0,0);
+                    m.shinL.localRotation=Quaternion.Euler(7+Mathf.Max(0,-Mathf.Cos(u.travel*4.16f))*31*u.motion,0,0);
+                    m.shinR.localRotation=Quaternion.Euler(7+Mathf.Max(0,Mathf.Cos(u.travel*4.16f))*31*u.motion,0,0);
+                }
                 if(m.barrel)m.barrel.localPosition=Vector3.back*(.302f*Mathf.Clamp01(1-(u.spec.cooldown-u.cooldown)*6));
                 if(m.cargo)m.cargo.localScale=new Vector3(1,.024f+u.ore/340f,1);
-                bool flash=u.hit>.044f;
-                if(flash!=m.flashing){
-                    m.flashing=flash;foreach(var r in m.surfaces)if(flash)Tint(r,new Color(2.3f,1.21f,.8f));else r.SetPropertyBlock(null);
-                }
-                if(u.hp<u.spec.hp*.35f&&!u.constructing && Random.value<dt*5)
-                    Spray(u.pos.Ground(u.building?3:1.72f),1,.39f,Ash,.66f);
-                if(u.motion>.3f && Random.value<dt*9)
-                    Spray(t.position-t.forward*1.48f+Vector3.up*.19f,2,.18f,Sand,.35f);
+                // Let the impact lights illuminate the physical material without hiding its detail.
+                if(u.building && !s.Low(u.side))effects.Stack(u,dt);
+                if(u.hp<u.spec.hp*.35f&&!u.constructing && Random.value<dt*6)
+                    effects.Smoke(u.pos.Ground(u.building?3:1.72f),1.74f,1.79f,Ink.Opacity(.75f),1.66f);
+                if(!u.kind.Infantry() && u.motion>.3f && Random.value<dt*9)
+                    effects.Smoke(t.position-t.forward*1.48f+Vector3.up*.19f,1.47f,.88f,Sand.Opacity(.46f),.45f);
             }
             Tint(territory.GetComponent<Renderer>(),s.owner==0?Aqua:s.owner==1?Enemy:Gold);
             pulse-=dt;pointer.gameObject.SetActive(pulse>0);
@@ -184,37 +182,10 @@ namespace Strait
                 if(dir.sqrMagnitude>.0001f)t.rotation=Quaternion.LookRotation(dir.Ground());
                 t.localScale=new Vector3(.12f,.12f,shot.source.kind==Kind.Volley?1.53f:.97f);
                 Tint(t.GetComponent<Renderer>(),shot.source.side==0?Gold*2:Fire*2);
-                if(shot.source.kind==Kind.Volley&&dt>0)Spray(t.position,1,.186f,Silver,.48f);
+                if(shot.source.kind==Kind.Volley&&dt>0)effects.Smoke(t.position,.58f,.53f,Silver.Opacity(.46f),.41f);
             }
             for(int i=count;i<shells.Count;i++)shells[i].gameObject.SetActive(false);
-            foreach(var e in pool)if(e.life>0){
-                e.life-=dt;
-                if(e.life<=0){e.tr.gameObject.SetActive(false);continue;}
-                e.tr.position+=e.velocity*dt;e.velocity+=Vector3.down*(dt*5);
-                e.tr.Rotate(99*dt,135*dt,64*dt);
-                e.tr.localScale=Vector3.one*(e.size*(.08f+.92f*e.life/e.max));
-            }
         }
-        public void Spray(Vector3 pos,int n,float size,Color c,float duration) {
-            for(int j=0;j<n;j++){
-                var e=pool[ptr++%pool.Length];
-                e.tr.position=pos;e.tr.gameObject.SetActive(true);
-                e.size=size*Random.Range(.54f,1.43f);e.tr.localScale=Vector3.one*e.size;
-                e.velocity=Random.insideUnitSphere*(n>8?5:1.3f)+Vector3.up*Random.Range(1.3f,4.8f);
-                e.life=e.max=duration*Random.Range(.7f,1.27f);
-                Tint(e.tr.GetComponent<Renderer>(),c);
-            }
-        }
-        public void Hit(ActionFx what,Vector2 p,Kind k){
-            if(what==ActionFx.Shot)Spray(p.Ground(k==Kind.Volley?2.91f:1.56f),5,.29f,Gold*2.3f,.145f);
-            if(what==ActionFx.Build||what==ActionFx.Capture)Spray(p.Ground(.37f),21,.31f,Aqua,.79f);
-            if(what==ActionFx.Income)Spray(p.Ground(2.5f),10,.239f,Gold,.67f);
-            if(what==ActionFx.Destroy||what==ActionFx.Impact){
-                float power=what==ActionFx.Destroy?(k.Info().speed==0?4.8f:2.72f):1;
-                Spray(p.Ground(.98f),(int)(13*power),.311f*power,Fire*1.9f,.35f);
-                Spray(p.Ground(1.12f),(int)(9*power),.463f*power,Ash,.81f);
-                Spray(p.Ground(1.18f),(int)(6*power),.259f*power,Gold*2.6f,.254f);
-            }
-        }
+        public void Hit(ActionFx what,Vector2 p,Kind k)=>effects.Hit(what,p,k);
     }
 }

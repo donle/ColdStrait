@@ -27,7 +27,7 @@ namespace Strait
         readonly RawImage[] icons=new RawImage[6];
         readonly Label[] captions=new Label[6],prices=new Label[6],badges=new Label[6];
         readonly Label balance,power,timer,wave,objective,help,queue,info,amount,notice,arrived,stance,
-            subtitle,pauseTitle,stats,difficulty,level,mainAction,secondary,volume,queuesCount,mode,tab1,tab2;
+            subtitle,pauseTitle,stats,difficulty,level,mainAction,secondary,volume,queuesCount,mode,tab1,tab2,graphics,modelName,modelTip;
         readonly Image electricity,loading,hp,buildTab,unitTab;
         readonly Button stop,march,recycle,service,cancel,third;
         bool vehicles;
@@ -37,8 +37,8 @@ namespace Strait
         Rect lastSafe;
         Phase last;
         public bool Guide=>guide.gameObject.activeSelf;
-        Kind Tile(int n)=>vehicles?(Kind)(6+n):(Kind)(1+n);
-        int TileCount=>vehicles?4:5;
+        Kind Tile(int n)=>vehicles?(n<4?(Kind)(6+n):n==4?Kind.Rifle:Kind.Grenadier):(n==5?Kind.Barracks:(Kind)(1+n));
+        const int TileCount=6;
 
         static RectTransform Box(Transform parent,string name,float x,float y,float w,float h,float ax=0,float ay=1){
             var tr=(RectTransform)new GameObject(name,typeof(RectTransform)).transform;
@@ -157,7 +157,7 @@ namespace Strait
             Key(rail,"全军",106,296,80,35,game.SelectAll);
             Key(rail,"暂停",191,296,80,35,game.Pause);
             var b1=Key(rail,"基建",21,344,122,42,()=>Tab(false));
-            var b2=Key(rail,"装甲",148,344,123,42,()=>Tab(true));
+            var b2=Key(rail,"部队",148,344,123,42,()=>Tab(true));
             buildTab=b1.image;unitTab=b2.image;tab1=Caption(b1);tab2=Caption(b2);
             for(int i=0;i<6;i++){
                 int slot=i;
@@ -217,12 +217,14 @@ namespace Strait
             level=Text(hero,"",46,781,439,39,16,Silver);
             Plate(hero,46,850,422,1,Edge);
             Text(hero,"CS – 09     /     LOCAL SKIRMISH",46,853,400,31,13,Edge);
-            var caption=Box(brief,"Equipment",-370,-110,344,78,1,0);
+            var caption=Box(brief,"Equipment",-484,-110,458,78,1,0);
             Shade(caption,Dark.Opacity(.93f));Plate(caption,0,0,4,78,Gold);
-            Text(caption,"LC – 7     /     枪骑主战坦克",21,8,315,35,21,Paper,TextAlignmentOptions.MidlineLeft,true);
-            Text(caption,"重型履带底盘    ·    独立炮塔",21,43,310,27,16,Silver);
+            Key(caption,"<",10,10,53,58,()=>game.Cycle(-1),false,23);
+            Key(caption,">",395,10,53,58,()=>game.Cycle(1),false,23);
+            modelName=Text(caption,"",83,7,301,35,21,Paper,TextAlignmentOptions.MidlineLeft,true);
+            modelTip=Text(caption,"",83,42,305,29,15,Silver);
             modal=Layer(safe,"After action");Shade(modal,Dark.Opacity(.66f),true);
-            var dialog=Box(modal,"Debrief",-270,-219,540,438,.5f,.5f);
+            var dialog=Box(modal,"Debrief",-270,-251,540,502,.5f,.5f);
             Shade(dialog,Ink,true);Plate(dialog,0,0,540,5,Gold);Stripes(dialog,37,32,5,22,Gold);
             subtitle=Text(dialog,"",139,24,365,40,17,Silver,TextAlignmentOptions.MidlineRight);
             pauseTitle=Text(dialog,"",33,78,460,82,52,Paper,TextAlignmentOptions.MidlineLeft,true);
@@ -231,6 +233,7 @@ namespace Strait
             secondary=Caption(Key(dialog,"重新部署",34,299,230,48,()=>{if(s.phase==Phase.Paused)game.StartRound();else game.Title();}));
             third=Key(dialog,"返回主菜单",276,299,230,48,()=>{if(s.phase==Phase.Paused)game.Title();else ToggleGuide();});
             AudioSlider(dialog,35,372,"音效",true);AudioSlider(dialog,277,372,"风声",false);
+            graphics=Caption(Key(dialog,"画质",34,431,472,46,SwitchGraphics,false,17));
             guide=Layer(safe,"Field manual");Shade(guide,Dark.Opacity(.82f),true);
             var notes=Box(guide,"Pages",-377,-299,754,598,.5f,.5f);
             Shade(notes,Ink,true);Plate(notes,0,0,754,5,Aqua);
@@ -238,10 +241,10 @@ namespace Strait
             string[] topics={"01     建设","02     生产","03     指挥","04     侦察","05     制胜"};
             string[] tips={
                 "从右栏选涡轮电站，左击基地附近的空地，再建战车厂。\n青色圈可放置，红色圈需换位置。右击取消。",
-                "切到装甲页，点击兵种排产。缺电会减产，炮台会停火。\n矿车自动往返，熔炼厂会附送一辆新矿车。",
+                "点击部队页生产。步兵需要兵营，车辆需要战车厂。\n矿车自动往返，熔炼厂会附送一辆新矿车。",
                 "左击或框选，右击移动或攻击。按 G 再左击可沿途迎敌。\nF 选全军，X 停止，按住 Shift 加选，Ctrl + 1 至 5 编队。",
-                "WASD 或中键拖动镜头，滚轮缩放，Q / E 旋转。\n空格回基地，点击雷达跳转。选中战车厂后右击设集结点。",
-                "派战车驻守中央中继塔以赚取额外资金。\n用坦克保护火箭车，击毁东部红方指挥部即可获胜。"
+                "WASD 或中键拖动镜头，滚轮缩放，Q / E 旋转。\n空格回基地，点击雷达跳转。选中工厂或兵营后右击设集结点。",
+                "派部队驻守中央中继塔以赚取额外资金。\n用坦克保护火箭车，击毁东部红方指挥部即可获胜。"
             };
             for(int i=0;i<5;i++){
                 Plate(notes,37,106+i*78,680,1,Rib);
@@ -270,6 +273,13 @@ namespace Strait
             safe.offsetMin=safe.offsetMax=Vector2.zero;
         }
         bool resumeAfter;
+        void SwitchGraphics(){
+            QualitySettings.SetQualityLevel(QualitySettings.GetQualityLevel()==0?1:0,true);
+            UpdateQuality();
+        }
+        void UpdateQuality(){
+            graphics.text=QualitySettings.GetQualityLevel()==0?"画质    流畅    /    点击开启体积光":"画质    精细    /    点击切换流畅";
+        }
         public void ToggleGuide(){
             if(!Guide){
                 resumeAfter=s.phase==Phase.Running;
@@ -285,6 +295,7 @@ namespace Strait
             hud.gameObject.SetActive(last==Phase.Running);
             brief.gameObject.SetActive(last==Phase.Briefing);
             modal.gameObject.SetActive(last!=Phase.Briefing&&last!=Phase.Running);
+            UpdateQuality();
             bool paused=last==Phase.Paused;
             subtitle.text=paused?"09  /  断崖矿区":"09  /  战斗报告";
             pauseTitle.text=paused?"行动暂停":last==Phase.Defeat?"基地失守":"行动胜利";
@@ -360,6 +371,9 @@ namespace Strait
             fading=Mathf.Max(0,fading-Time.unscaledDeltaTime);fade.color=Dark.Opacity(fading*2.86f);
             if(last!=s.phase)Transition();
             if(last==Phase.Briefing){
+                var kind=game.Exhibit;
+                modelName.text=(kind==Kind.Lancer?"LC – 7     /     ":kind.Infantry()?"步兵     /     ":kind.Info().speed==0?"设施     /     ":"车辆     /     ")+kind.Info().name;
+                modelTip.text=kind==Kind.Lancer?"重型履带底盘    ·    独立炮塔":kind.Info().tip.Split('。')[0];
                 difficulty.text=game.Training?"新手模式   >":"标准模式   >";
                 level.text=game.Training?"新手补给   +1,800    /    首次进攻延后":"可切换新手模式，获得额外资金和备战时间";
                 return;
@@ -369,19 +383,19 @@ namespace Strait
             var a=Pixel(game.Anchor);var b=Pixel(game.Cursor);
             bandbox.gameObject.SetActive(game.Dragging&&!game.Blueprint.HasValue&&!game.March);
             if(game.Dragging){bandbox.anchoredPosition=new Vector2(Mathf.Min(a.x,b.x),Mathf.Max(a.y,b.y));bandbox.sizeDelta=new Vector2(Mathf.Abs(b.x-a.x),Mathf.Abs(b.y-a.y));}
-            bool placing=game.Blueprint.HasValue;
+            bool placing=game.Blueprint.HasValue && b.x<safe.rect.width-284;
             stance.transform.parent.gameObject.SetActive(placing);
             if(placing) {
                 var error=s.Invalid(game.Blueprint.Value,game.Landing);
                 stance.text=error??"左击部署";stance.color=error==null?Aqua:Enemy;
-                ((RectTransform)stance.transform.parent).anchoredPosition=b+new Vector2(-97,-29);
+                ((RectTransform)stance.transform.parent).anchoredPosition=new Vector2(Mathf.Clamp(b.x-97,2,safe.rect.width-482),Mathf.Max(b.y-29,45-safe.rect.height));
             }
             group.gameObject.SetActive(game.Focus!=null);
             if(game.Focus!=null){
                 var f=game.Focus;
                 bool structure=f.building;
-                portrait.texture=art[f.kind];info.text=game.Selected>1?"装甲编队   /   "+game.Selected:f.spec.name;
-                amount.text=f.constructing?"施工进度    "+(int)(f.ready*100)+"%":$"装甲   {Mathf.Max(f.hp,0)} / {f.spec.hp}"+(f.kind==Kind.Mule?"    矿 "+f.ore:f.weapon?"    击毁 "+f.kills:"");
+                portrait.texture=art[f.kind];info.text=game.Selected>1?"作战编队   /   "+game.Selected:f.spec.name;
+                amount.text=f.constructing?"施工进度    "+(int)(f.ready*100)+"%":$"耐久   {Mathf.Max(f.hp,0)} / {f.spec.hp}"+(f.kind==Kind.Mule?"    矿 "+f.ore:f.weapon?"    击毁 "+f.kills:"");
                 hp.rectTransform.sizeDelta=new Vector2(217*Mathf.Clamp01((float)f.hp/f.spec.hp),7);
                 stop.gameObject.SetActive(!structure);march.gameObject.SetActive(!structure);
                 service.gameObject.SetActive(structure&&!f.constructing);

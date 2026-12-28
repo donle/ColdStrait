@@ -33,6 +33,15 @@ namespace Strait
         public Vector2 Anchor {get;private set;}
         public int Selected {get;private set;}
         public float Zoom {get;private set;}
+        public static readonly Vector2 Turntable=new Vector2(-10,-6.4f);
+        public Kind Exhibit {get;private set;}=Kind.Lancer;
+        static readonly Kind[] Showcase={Kind.Lancer,Kind.Rifle,Kind.Grenadier,Kind.Kite,Kind.Volley,Kind.Mule,
+            Kind.Barracks,Kind.Foundry,Kind.Smelter,Kind.Dynamo,Kind.Sentry,Kind.Relay,Kind.Bastion};
+        public void Cycle(int delta){
+            int count=Showcase.Length;
+            Exhibit=Showcase[(Array.IndexOf(Showcase,Exhibit)+count+delta)%count];
+            ResetRound(Phase.Briefing);Sound.Click();
+        }
         public float Bearing {get;private set;}=-32;
         public bool TouchControls;
         public bool Training {get;private set;}
@@ -50,12 +59,14 @@ namespace Strait
         readonly List<Troop>[] teams={new(),new(),new(),new(),new()};
         readonly List<RaycastResult> hits=new();
         readonly List<Troop> group=new();
+        Transform basin;
         readonly List<(InputAction action,Action<InputAction.CallbackContext> act)> callbacks=new();
 
         void Awake(){
             TouchControls=Application.isMobilePlatform;
             Application.targetFrameRate=60;
             Lens=Camera.main;
+            basin=GameObject.Find("Basin 09")?.transform;
             if(!Lens.GetComponent<CinemachineBrain>())Lens.gameObject.AddComponent<CinemachineBrain>();
             rig=new GameObject("Strategic camera").AddComponent<CinemachineCamera>();
             rig.Lens.ModeOverride=LensSettings.OverrideModes.Orthographic;
@@ -85,7 +96,8 @@ namespace Strait
             Bind("escape",Escape);Bind("space",Home);Bind("f",SelectAll);
             Bind("g",()=>{if(Selected>0)AttackMode();});
             Bind("x",Halt);Bind("enter",()=>{if(Battle.phase==Phase.Briefing)StartRound();});
-            Bind("q",()=>spin=-1);Bind("e",()=>spin=1);
+            Bind("q",()=>{if(Battle.phase==Phase.Briefing)Cycle(-1);else spin=-1;});
+            Bind("e",()=>{if(Battle.phase==Phase.Briefing)Cycle(1);else spin=1;});
             Bind("r",()=>{if(Battle.phase==Phase.Defeat || Battle.phase==Phase.Victory)StartRound();});
             for(int i=0;i<5;i++){int n=i; Bind((i+1).ToString(),()=>Team(n));}
             var s=controls.AddAction("add",InputActionType.Button,"<Keyboard>/shift");
@@ -102,15 +114,21 @@ namespace Strait
         void ResetRound(Phase phase){
             board.Clear();Focus=Hover=clicked=null;Selected=0;Blueprint=null;March=false;armed=panning=Dragging=false;
             foreach(var list in teams)list.Clear();
-            Battle=new Skirmish();Battle.funds[0]=startingFunds+(Training?1800:0);
+            // Keep the preview clear at low angles, whatever the current orbit.
+            if(basin){
+                bool showMap=phase!=Phase.Briefing;
+                foreach(Transform prop in basin)
+                    if(prop.name!="Coast" && prop.gameObject.activeSelf!=showMap)prop.gameObject.SetActive(showMap);
+            }
+            Battle=new Skirmish(basin);Battle.funds[0]=startingFunds+(Training?1800:0);
             Battle.waveTime=secondsToFirstWave*(Training?2:1);Battle.fx=Effects;
             Zoom=height=cameraHeight;Bearing=-32;wanted=Centre=new Vector2(-28,-15);
             Time.timeScale=1;Battle.phase=phase;Sound.SetGain(false);
             if(phase==Phase.Briefing){
-                foreach(var u in Battle.units){
-                    u.visible=u.side==0 && u.kind==Kind.Lancer;
-                    if(u.visible){u.heading=112;u.aim=104;}
-                }
+                foreach(var u in Battle.units)u.visible=false;
+                var model=Battle.Spawn(Exhibit,0,Turntable);
+                model.heading=model.building?-18:Exhibit.Infantry()?126:112;
+                model.aim=model.building?-18:Exhibit.Infantry()?119:104;
             }
             if(phase==Phase.Running)Battle.Note("先建涡轮电站，再建战车厂。矿车会自动交矿。",7);
             board.Sync(Battle,null,0);UpdateCamera(0);Ui.Transition();
@@ -136,7 +154,7 @@ namespace Strait
         }
         public void Home(){LookAt(Battle.headquarters[0].pos+new Vector2(4,1));}
         public void LookAt(Vector2 p){wanted=Grid.Clamp(p);}
-        public void MoveLens(float delta){height=Mathf.Clamp(height+delta,4.6f,27);}
+        public void MoveLens(float delta){height=Mathf.Clamp(height+delta,2.45f,27);}
         public void Mute(){Muted=!Muted;AudioListener.volume=Muted?0:1;}
         public void Choose(Kind k){
             var s=Battle;var need=s.Need(k);
@@ -175,7 +193,7 @@ namespace Strait
             var g=teams[n];g.RemoveAll(u=>!u.alive);
             if(control){
                 g.Clear();foreach(var u in Battle.units)if(u.selected&&!u.building)g.Add(u);
-                Battle.Note("编队 "+(n+1)+"   /   "+g.Count+" 辆");return;
+                Battle.Note("编队 "+(n+1)+"   /   "+g.Count+" 个单位");return;
             }
             if(g.Count==0)return;
             SelectNone();foreach(var u in g)u.selected=true;
@@ -216,7 +234,7 @@ namespace Strait
         public void Send(Vector2 where,bool attack,Troop target=null){
             if(Focus==null)return;
             if(Focus.building){
-                if(Focus.kind==Kind.Foundry){Battle.rally=Grid.Clamp(where);Battle.Note("已设集结点");board.Mark(where,Gold);}
+                if(Focus.kind==Kind.Foundry||Focus.kind==Kind.Barracks){Battle.rally=Grid.Clamp(where);Battle.Note("已设集结点");board.Mark(where,Gold);}
                 return;
             }
             group.Clear();
@@ -276,9 +294,12 @@ namespace Strait
         void UpdateCamera(float dt){
             Vector3 focus;float yaw,tilt;
             if(Battle.phase==Phase.Briefing){
-                yaw=-30+Mathf.Sin(Time.unscaledTime*.163f)*14;tilt=29;
-                Zoom=Mathf.Clamp(3.05f*1.77f/Lens.aspect,2.87f,6.8f);
-                focus=new Vector3(-24,1.27f,-13)-Quaternion.Euler(0,yaw,0)*Vector3.right*Zoom*Lens.aspect*.337f;
+                bool foot=Exhibit.Infantry(),baseModel=Exhibit.Info().speed==0;
+                yaw=-30+Mathf.Sin(Time.unscaledTime*.206f)*(foot?22:17);tilt=foot?11:baseModel?33:26;
+                float size=foot?1.26f:baseModel?5.56f:Exhibit==Kind.Kite?2.57f:3.04f;
+                Zoom=size*Mathf.Clamp(1.77f/Lens.aspect,.96f,2.23f);
+                float offset=foot?.898f:baseModel?2.65f:Exhibit==Kind.Volley||Exhibit==Kind.Mule?1.48f:1.26f;
+                focus=Turntable.Ground(offset)-Quaternion.Euler(0,yaw,0)*Vector3.right*Zoom*Lens.aspect*.337f;
             } else {
                 Bearing+=spin*15; spin=0;
                 yaw=Bearing;tilt=43;
@@ -300,7 +321,7 @@ namespace Strait
                 Pointer(dt);Recount();
                 float remaining=dt*simulationSpeed;
                 while(remaining>0){float step=Mathf.Min(.03333f,remaining);Battle.Tick(step);remaining-=step;}
-                if(Battle.phase!=Phase.Running){CancelPlace();Ui.Transition();Sound.Play(Battle.phase==Phase.Victory?ActionFx.Capture:ActionFx.Alert,default);}
+                if(Battle.phase!=Phase.Running){Time.timeScale=0;CancelPlace();Ui.Transition();Sound.Play(Battle.phase==Phase.Victory?ActionFx.Capture:ActionFx.Alert,default);}
             }
             leftDown=leftUp=rightDown=middleUp=middleDown=false;wheel=0;
             bool hold=Battle.phase==Phase.Paused||Battle.phase==Phase.Defeat||Battle.phase==Phase.Victory;

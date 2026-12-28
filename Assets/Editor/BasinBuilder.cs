@@ -12,10 +12,27 @@ namespace Strait.Editor
     {
         static Transform root;
         static void Prop(string asset,Vector2 at,float scale,float yaw=0,float y=0){
-            var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Models/"+asset+".prefab"),root);
+            var go=(GameObject)PrefabUtility.InstantiatePrefab(CoastImporter.Variant(asset,at),root);
             go.transform.localScale=Vector3.one*scale;
             go.transform.SetPositionAndRotation(at.Ground(y),Quaternion.Euler(0,yaw,0));
+            if(go.name=="Cliff1")go.transform.localScale=Vector3.Scale(go.transform.localScale,new Vector3(1.33f,2.92f,1.33f));
             go.isStatic=true;
+        }
+        [MenuItem("Cold Strait/Refresh ground normals")]
+        public static void GroundNormals() {
+            const string path="Assets/Resources/Ground/BasinNormal.png";
+            var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType=TextureImporterType.NormalMap;
+            importer.sRGBTexture=false;importer.anisoLevel=6;importer.wrapMode=TextureWrapMode.Clamp;
+            importer.textureCompression=TextureImporterCompression.CompressedHQ;
+            importer.SaveAndReimport();
+            var mesh=AssetDatabase.LoadAssetAtPath<Mesh>("Assets/Settings/Plateau.asset");
+            mesh.RecalculateTangents();
+            EditorUtility.SetDirty(mesh);
+            var mat=AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/Soil.mat");
+            mat.SetTexture("_BumpMap",AssetDatabase.LoadAssetAtPath<Texture2D>(path));
+            mat.SetFloat("_BumpScale",.31f);mat.EnableKeyword("_NORMALMAP");
+            EditorUtility.SetDirty(mat);AssetDatabase.SaveAssets();
         }
         [MenuItem("Cold Strait/Create basin in an empty scene")]
         public static void Build(){
@@ -42,6 +59,7 @@ namespace Strait.Editor
             mat.mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Ground/Basin.png");
             mat.SetFloat("_Smoothness",.088f);mat.mainTexture.wrapMode=TextureWrapMode.Clamp;
             AssetDatabase.CreateAsset(mat,"Assets/Settings/Soil.mat");
+            GroundNormals();
             plane.GetComponent<MeshFilter>().sharedMesh=mesh;
             plane.GetComponent<MeshRenderer>().sharedMaterial=mat;
             foreach(var b in Grid.Bluffs) {
@@ -68,7 +86,7 @@ namespace Strait.Editor
                 }
                 for(int i=0;i<5;i++) {
                     Prop("Barricade",new Vector2(-29.2f+i*3.03f,-6.03f)*s,.89f,-8);
-                    Prop("Barricade",new Vector2(-43.1f+i*3,-26.73f)*s,.87f,3);
+                    Prop("Barricade",new Vector2(-43.1f+i*3,-28.25f)*s,.87f,3);
                 }
                 for(int i=0;i<3;i++)
                     Prop("Supply",new Vector2(-44,-18-i*2.1f)*s,.75f,i*24);

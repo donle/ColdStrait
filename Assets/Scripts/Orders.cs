@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Strait
 {
-    public enum Kind { Bastion, Dynamo, Smelter, Foundry, Sentry, Relay, Kite, Lancer, Volley, Mule }
+    public enum Kind { Bastion, Dynamo, Smelter, Foundry, Sentry, Relay, Kite, Lancer, Volley, Mule, Barracks, Rifle, Grenadier }
     public enum Phase { Briefing, Running, Paused, Victory, Defeat }
     public enum ActionFx { Shot, Impact, Destroy, Build, Income, Capture, Move, Alert }
     public sealed class Spec
@@ -32,8 +32,12 @@ namespace Strait
             new Spec("风隼侦察车","高速侦察，双机炮适合截击矿车。",310,0,185,1.01f,4,7.6f,8.5f,11,.34f),
             new Spec("枪骑主战坦克","正面攻坚。厚重装甲可掩护火箭车。",590,0,445,1.29f,7,4.72f,10.8f,61,1.46f),
             new Spec("骤雨火箭车","远距范围打击。对建筑伤害增加。",810,0,218,1.32f,9,4.15f,17.6f,103,3.4f),
-            new Spec("拓荒采矿车","自动采集和交矿，每车带回 340。",430,0,355,1.31f,6,4.26f)
+            new Spec("拓荒采矿车","自动采集和交矿，每车带回 340。",430,0,355,1.31f,6,4.26f),
+            new Spec("前沿兵营","训练步兵。多座兵营可以加快训练。",350,-10,645,2.62f,5),
+            new Spec("海岸步兵","适合反步兵作战和占领中继塔。",105,0,88,.51f,2,4.51f,7.45f,10,.39f),
+            new Spec("反装甲兵","对战车和建筑有额外伤害，需要掩护。",235,0,105,.55f,4,3.77f,10.1f,39,1.78f)
         };
+        public static bool Infantry(this Kind k)=>k==Kind.Rifle||k==Kind.Grenadier;
         public static Spec Info(this Kind k) => Specs[(int)k];
         public static Vector3 Ground(this Vector2 p,float h=0) => new Vector3(p.x,h,p.y);
     }
@@ -77,6 +81,32 @@ namespace Strait
         public const int X=47, Z=33;
         const int W=X*2+1,H=Z*2+1,N=W*H;
         readonly bool[] closed=new bool[N];
+        readonly bool[] props=new bool[N];
+        public void AddScenery(Transform basin) {
+            // Index objects once. Only trunks obstruct a vehicle under the broad tree canopy.
+            if(!basin)return;
+            foreach(Transform t in basin) {
+                string id=t.name;
+                bool pine=id.StartsWith("Pine");
+                if(!pine&&!id.StartsWith("Moss")&&!id.StartsWith("Crate")&&id!="Barricade"&&id!="Beacon")continue;
+                Vector2 p=new Vector2(t.position.x,t.position.z);
+                if(Mathf.Abs(p.x)>X+1||Mathf.Abs(p.y)>Z+1)continue;
+                Vector2 radius;
+                if(pine)radius=Vector2.one*.94f;
+                else if(id=="Barricade")radius=new Vector2(2.12f,1.22f);
+                else if(id=="Beacon")radius=Vector2.one*2.26f;
+                else radius=Vector2.one*(.73f+.82f*t.localScale.x);
+                for(int x=Mathf.CeilToInt(p.x-radius.x);x<=p.x+radius.x;x++)
+                    for(int z=Mathf.CeilToInt(p.y-radius.y);z<=p.y+radius.y;z++)
+                        if(Mathf.Abs(x)<=X&&Mathf.Abs(z)<=Z)props[Id(new Vector2(x,z))]=true;
+            }
+        }
+        public bool Occupied(Vector2 site,float half){
+            for(int x=Mathf.CeilToInt(site.x-half);x<=site.x+half;x++)
+                for(int z=Mathf.CeilToInt(site.y-half);z<=site.y+half;z++)
+                    if(Mathf.Abs(x)<=X&&Mathf.Abs(z)<=Z&&props[Id(new Vector2(x,z))])return true;
+            return false;
+        }
         readonly int[] from=new int[N], open=new int[N];
         static int Id(Vector2 p) => Mathf.RoundToInt(p.x)+X+W*(Mathf.RoundToInt(p.y)+Z);
         static Vector2 At(int i) => new Vector2(i%W-X,i/W-Z);
@@ -93,7 +123,7 @@ namespace Strait
         }
         public void Update(List<Troop> list){
             for(int j=0;j<N;j++){
-                var p=At(j);closed[j]=Rock(p,1.05f);
+                var p=At(j);closed[j]=props[j]||Rock(p,1.05f);
                 if(closed[j])continue;
                 foreach(var u in list) if(u.alive && u.building && Near(p,u.pos,u.spec.radius+.9f)){
                     closed[j]=true;break;
