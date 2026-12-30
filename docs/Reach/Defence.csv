@@ -1,0 +1,13 @@
+opening,rule,level,expansion,time,result,orders,first,peak,sites,mines,kills,losses,blocked,scoreA,scoreB
+"R41/-22,84/-45,-94/4112",Siege,Recruit,True,300.0,Victory.Evacuated,150,72,150,19,3,54,56,0,0,0
+"R41/-122,76/-109,-5/4112",Siege,Recruit,True,300.0,Victory.Evacuated,162,54,126,18,3,66,91,0,0,0
+"R41/113,78/10,-52/4112",Siege,Recruit,True,300.0,Victory.Evacuated,146,72,135,18,3,55,69,0,0,0
+"R41/84,-64/-122,76/4112",Siege,Recruit,True,300.0,Victory.Evacuated,145,98,155,18,3,46,50,0,0,0
+"R41/-22,84/-45,-94/4212",Siege,Regular,True,300.0,Victory.Evacuated,152,66,142,19,3,82,88,0,0,0
+"R41/-122,76/-109,-5/4212",Siege,Regular,True,300.0,Victory.Evacuated,152,50,89,16,3,93,84,0,0,0
+"R41/113,78/10,-52/4212",Siege,Regular,True,300.0,Victory.Evacuated,163,61,116,18,3,84,92,0,0,0
+"R41/84,-64/-122,76/4212",Siege,Regular,True,300.0,Victory.Evacuated,148,86,123,19,3,74,93,0,0,0
+"R41/-22,84/-45,-94/4312",Siege,Veteran,True,300.0,Victory.Evacuated,168,57,112,20,3,109,136,0,0,0
+"R41/-122,76/-109,-5/4312",Siege,Veteran,True,300.0,Victory.Evacuated,174,39,94,18,3,115,122,0,0,0
+"R41/113,78/10,-52/4312",Siege,Veteran,True,300.0,Victory.Evacuated,170,49,116,19,3,116,107,0,0,0
+"R41/84,-64/-122,76/4312",Siege,Veteran,True,300.0,Victory.Evacuated,155,81,139,19,3,95,123,0,0,0

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="寒峡行动极夜航线 0.2.0 本机指挥手册。用实机短片、战术图与两种键位速查，练习编队、集结、巡逻和争夺中继塔。">
+<title>寒峡行动 · 指挥手册</title>
+<link rel="stylesheet" href="handbook.css">
+<script src="handbook.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home"><i aria-hidden="true"></i>寒峡行动 <small>COLD STRAIT</small></a>
+    <nav aria-label="页面导航"><a href="#films">演练</a><a href="#orders">指令</a><a href="#plans">对战</a><a href="#album">实景</a></nav>
+  </div>
+</header>
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="over"><b>极夜航线</b>　 /　 0.2.0</div>
+      <h1>编队与集结</h1>
+      <p>让第一队突入中线，第二队巡逻北路，第三队留守基地。<br>在游戏主菜单按 <kbd>F1</kbd>，点右上角「编队演练」跟着试一遍。</p>
+      <div class="heroActions"><a class="gold" id="playOrders" href="#films">看 32 秒演练 <span>▶</span></a><a href="#orders">查快捷键 <span>↓</span></a></div>
+      <small>Apple 芯片 Mac　 /　 从项目的 Builds 文件夹双击 Whiteout.app</small>
+    </div>
+  </div>
+  <section id="films" class="wrap">
+    <div class="heading">
+      <h2><b>01</b>实机演练</h2>
+      <div class="switch" aria-label="选择短片">
+        <button data-film="Orders" aria-pressed="true">编队演练</button>
+        <button data-film="Review" aria-pressed="false">战场速览</button>
+      </div>
+    </div>
+    <div class="screen">
+      <div>
+        <video id="screen" aria-label="32 秒编队演练" controls preload="metadata" playsinline poster="Keys.jpg" src="Orders-web.mp4">请直接打开同目录下的 MP4 文件。</video>
+        <div class="under"><span>UNITY 实机录制　 /　 1080p　60 FPS</span><a id="raw" href="Orders-web.mp4">单独播放 ↗</a></div>
+      </div>
+      <div class="cues">
+        <small>选择步骤跳转</small>
+        <div id="chapters"></div>
+      </div>
+    </div>
+    <p class="caption" id="note">编队演练从半速开始，按 T 恢复常速。短片右下角的按键说明只在演示中出现。</p>
+  </section>
+  <section class="wrap" id="orders">
+    <div class="heading">
+      <h2><b>02</b>指令速查</h2>
+      <div class="switch" aria-label="选择键位">
+        <button data-layout="0" aria-pressed="true">经典指令</button>
+        <button data-layout="1" aria-pressed="false">WASD 镜头</button>
+      </div>
+    </div>
+    <p class="intro">在游戏内按 F1，从左下角「键位」切换。Mac 上可用 ⌘ 代替 Ctrl，Option 代替 Alt。部分键盘使用功能键时需要按住 Fn。 <a class="print" href="../reference/Whiteout-Commands.pdf" target="_blank" rel="noopener">打印单页速查卡 ↗</a></p>
+    <div class="actions">
+      <div class="topics" id="topics" aria-label="指令分类"></div>
+      <label class="query">查找 <input id="query" type="search" autocomplete="off" placeholder="如 巡逻、集结、H" aria-label="搜索指令或快捷键"></label>
+    </div>
+    <div id="rows" aria-live="polite"></div>
+    <div class="pair">
+      <figure><button data-pic="HotGroups" aria-label="放大编队栏"><img loading="lazy" src="HotGroups.jpg" alt="按住 Ctrl 时显示一至零共十个编队槽"></button>
+        <figcaption><strong>同一队人可以有两个编号</strong>按 1 召回第一队，再按 Ctrl + 4 就有了第四队。若要让选中成员脱离旧队，使用 Alt + 4。</figcaption></figure>
+      <figure><button data-pic="RouteBanner" aria-label="放大集结旗"><img loading="lazy" src="RouteBanner.jpg" alt="战车厂前方的金色装甲旗与绿色共用旗"></button>
+        <figcaption><strong>Y 管增援，J 调现有部队</strong>先用 Y 设共用旗，再选战车厂右击另一处，车辆就走自己的路线。按 Ctrl + J 时两路会分别集合。</figcaption></figure>
+    </div>
+  </section>
+  <section class="wrap" id="plans">
+    <div class="heading"><h2><b>03</b>选择战场</h2></div>
+    <div class="briefing">
+      <div class="missions">
+        <h3>人机对战</h3>
+        <p>快速开战默认在断崖矿区带两队共 20 个作战单位出发。自定义对战有三张地图和三档难度。正面交锋和三塔争夺可以选 10、20、30 个作战单位，另配矿车。</p>
+        <dl>
+          <dt>正面交锋</dt><dd>扩大产能，摧毁敌方指挥部。</dd>
+          <dt>三塔争夺</dt><dd>独占一座中立塔 5 秒可夺取，每塔每秒 1 分。先得 180 分或摧毁对手指挥部。</dd>
+          <dt>基地扩张</dt><dd>从指挥部和一辆矿车起步。先建熔炼厂可将每车收益从 204 提至 340。</dd>
+          <dt>坚守防线</dt><dd>抵御八轮攻势，坚持五分钟或反攻敌军基地。</dd>
+        </dl>
+      </div>
+      <div class="map">
+        <button data-pic="Choice" aria-label="放大战场选择画面"><img loading="lazy" src="Choice.jpg" alt="自定义对战中设置白脊隘口的三塔争夺战"></button>
+        <h3>局域网双人对战</h3>
+        <p>双方使用相同版本，在同一个可信局域网内进入「双人对战」。房主创建房间，另一方输入房主的 IPv4 地址和六位房间码。可玩正面交锋、三塔争夺、基地扩张。开菜单时对局仍在继续。</p>
+      </div>
+    </div>
+    <div class="campaign">
+      <button data-pic="Vessel" aria-label="放大白鸥号"><img loading="lazy" src="Vessel.jpg" alt="白鸥号在余烬港靠岸"></button>
+      <div>
+        <small>剧情战役　 /　 逐章解锁</small>
+        <h3>白鸥号行动</h3>
+        <dl><dt>雪线回声</dt><dd>在三分钟内，连续控制中央航标 20 秒。</dd><dt>最后一班</dt><dd>守住指挥部 210 秒，掩护渡轮离港。点击上方的船只标记可以跟船。</dd><dt>破冰时刻</dt><dd>在七分钟内攻破封锁。</dd></dl>
+        <p>单人战局按 Esc 保存。主菜单可以恢复手动存档或观看上一局回放。</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="album">
+    <div class="heading"><h2><b>04</b>战地影像</h2></div>
+    <p class="intro">点图看原尺寸。放大后按左右方向键切换，Esc 返回。</p>
+    <div id="pictures"></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>寒峡行动　/　极夜航线　0.2.0</span><a href="#home">回到顶部 ↑</a></div></footer>
+<dialog id="viewer" aria-label="战地影像">
+  <form method="dialog"><button aria-label="关闭大图" class="close">×</button></form>
+  <img alt="" id="big">
+  <div class="galleryFoot"><button id="back" aria-label="上一张">←</button><p id="legend"></p><button id="next" aria-label="下一张">→</button></div>
+</dialog>
+</body>
+</html>

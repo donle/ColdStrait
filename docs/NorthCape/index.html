@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>寒峡行动 · 北岬装备图鉴</title>
+<link rel="icon" href="../../Assets/Art/Drydock/ColdStrait.png">
+<style>
+:root{--ink:#0d151d;--panel:#172630;--line:#30444f;--type:#f7f2dc;--cyan:#69d9dd;--dim:#abbdc6;--gold:#f7b545;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b131b;color:var(--type);font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 20%,#172932 0,transparent 68%);border-top:4px solid var(--gold)}
+main{width:min(1360px,calc(100% - 72px),max(1080px,154vh));margin:auto;padding:0 0 26px}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:1px solid var(--line);padding:9px 16px;background:#1a2b36;color:#d8e4e4;font-weight:600;border-radius:3px}
+button:hover{background:#2a444f;color:white}
+button[aria-pressed="true"],button.primary{background:var(--gold);border-color:var(--gold);color:#141e26}
+button.primary:hover{background:#ffc767}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+a{text-underline-offset:4px;text-decoration-color:#516975}
+a:hover{color:var(--gold)}
+header,nav,.brand,.switch,.select,.rail,.call,.caption,.title,.resources,footer,.label{display:flex;align-items:center}
+header{justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);gap:12px}
+.brand{gap:13px}
+h1{font-size:19px;letter-spacing:.08em;margin:0}
+small,.mono,kbd{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+small{display:block;font-size:10px;color:var(--cyan);letter-spacing:.25em;margin-top:3px}
+nav,.resources{gap:20px;color:#c5d0d3;font-size:14px;flex-wrap:wrap}
+nav a{text-decoration:none}
+nav button{padding:8px 14px}
+.rail{justify-content:space-between;gap:14px;margin:19px 0 13px}
+.title{gap:16px}
+.tag{border-right:1px solid #546671;padding-right:16px;display:grid;gap:4px;text-align:center;color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:.13em}
+.tag .mono{color:var(--dim);font-size:11px;letter-spacing:.03em}
+h2{font-size:clamp(24px,2.15vw,33px);line-height:1.22;margin:0;letter-spacing:.055em}
+.switch,.call{gap:6px;font-size:14px}
+.call{gap:16px}
+.switch button{font-weight:600}
+kbd{opacity:.72;font-size:12px;margin-left:.5rem}
+.select{gap:5px}
+.select button{padding:4px 12px;font-size:22px;line-height:1.25;min-width:38px}
+#pair{display:grid;grid-template-columns:1fr 1.50831fr;gap:10px}
+#pair.previous,#pair.people{grid-template-columns:1fr 1fr}
+figure{margin:0;min-width:0;overflow:hidden;background:var(--panel);border-radius:3px}
+.crop{position:relative;display:block;aspect-ratio:1270 / 842;overflow:hidden;background:#23303b;cursor:zoom-in}
+.crop:focus-visible{outline-offset:-4px}
+.crop img{position:absolute;width:151.1811%;left:-49.76378%;top:-11.758%;display:block;max-width:none}
+.crop.drawing{aspect-ratio:1;background:#dfd5ce}
+.crop.crew{aspect-ratio:3/2;background:#dfd5ce}
+.crop.drawing img{width:245.5243%;left:-112.1483%;top:-17.775%}
+.crop.crew img{width:100%;height:100%;left:0;top:0;object-fit:contain;object-position:center}
+.caption{justify-content:space-between;font-size:13px;line-height:1.35;padding:9px 15px;color:var(--dim);gap:8px}
+.caption span{color:var(--type);font-weight:600;letter-spacing:.06em}
+.caption b{color:var(--cyan);letter-spacing:.11em;font-size:11px;margin-right:12px}
+.caption a{font-size:13px}
+.description{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:15px 0 17px}
+p{font-size:15px;color:#dae3e3;margin:0;line-height:1.75}
+.stats{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.stats em{font:600 15px Menlo,monospace;margin:0 6px 0 10px;color:var(--type);font-style:normal}
+#rack{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
+#rack button{position:relative;min-width:0;padding:0 1px 6px;outline-offset:2px;font-size:13px;font-weight:500;background:linear-gradient(180deg,#16242e,#213540);border:1px solid #30434c}
+#rack img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;margin:2px auto 5px}
+#rack button:hover{border-color:#8acece}
+#rack button[aria-current=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(#31414a,#23333c);box-shadow:inset 0 -2px var(--gold);font-weight:700}
+footer{justify-content:space-between;padding:16px 0 0;margin-top:16px;border-top:1px solid var(--line);color:var(--dim);gap:10px;font-size:13px;flex-wrap:wrap}
+.resources{font-size:13px}
+dialog{border:1px solid #475e69;background:var(--ink);width:min(1440px,96vw,151vh);padding:0;color:var(--type);border-radius:5px}
+dialog::backdrop{background:#030b11e8}
+video{width:100%;display:block;background:black;aspect-ratio:16/9;max-height:78vh}
+.label{padding:10px 14px;justify-content:space-between;font-size:14px;gap:10px}
+.label button{padding:6px 20px}
+.label span{flex:1}
+@media(max-width:1040px){
+ main{width:calc(100% - 36px)}
+ #rack{grid-template-columns:repeat(7,1fr)}
+ #rack button{display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 1px}
+ #rack img{width:48%;margin:0}
+ .description{grid-template-columns:1fr;gap:3px;padding:12px 0}
+ .stats{text-align:left}.stats em:first-child{margin-left:0}
+}
+@media(max-width:760px){
+ main{width:calc(100% - 26px)}
+ header{padding:12px 0} h1{font-size:16px}small{font-size:9px}
+ nav a,.call kbd{display:none}
+ nav button{font-size:13px;padding:8px}
+ .rail{flex-wrap:wrap;gap:12px;margin-top:14px}
+ .title{gap:10px}.tag{padding-right:10px}
+ .switch button{padding:8px 11px;font-size:13px}
+ .caption{padding:8px 9px}.caption b{display:none}
+ #rack button{flex-direction:column}
+ #rack img{width:95%}#rack button{font-size:12px}
+}
+@media(max-width:600px){
+ .call{width:100%;justify-content:space-between}
+ #pair,#pair.previous,#pair.people{grid-template-columns:1fr}
+ .crop.drawing{width:min(100%,78vw,360px);margin:auto}
+ #pair:not(.previous) figure:first-child{background:#ddD3cb}
+ .caption{background:var(--panel)}
+ #rack{grid-template-columns:repeat(4,1fr)}
+ #rack button{flex-direction:row;padding:5px 1px}#rack img{width:54%}
+ .resources{gap:14px}
+ .label{font-size:12px}.label button{padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+ <svg aria-hidden="true" width="38" height="36" viewBox="0 0 38 36"><path fill="#f7b545" d="M0 13 19 1l19 12-4 6-15-9-15 9z"/><path fill="#69d9dd" d="M0 28 19 16l19 12-4 6-15-9-15 9z"/></svg>
+ <div><h1>寒峡行动 · 北岬装备图鉴</h1><small>COLD STRAIT &nbsp;/&nbsp; FJORD</small></div>
+ </div>
+ <nav aria-label="总览"><a href="Parade.png" target="_blank" rel="noopener">车辆与建筑全览 ↗</a><a href="Development.png" target="_blank" rel="noopener">基地实景 ↗</a><button id="movie" class="primary">▶　实机短片 · 66 秒</button></nav>
+</header>
+<noscript>请在本机浏览器允许 JavaScript 后查看图鉴，或直接打开 <a href="Review-web.mp4">实机短片</a>。</noscript>
+<div class="rail">
+ <div class="title" aria-live="polite" aria-atomic="true"><div class="tag"><span id="type">装甲</span><span class="mono" id="count">01 / 14</span></div><h2 id="name">枪骑主战坦克</h2></div>
+ <div class="call">
+ <div class="switch" role="group" aria-label="左侧参照"><button id="art" aria-pressed="true" aria-keyshortcuts="c">原画对照<kbd>C</kbd></button><button id="old" aria-pressed="false" aria-keyshortcuts="v">旧版对照<kbd>V</kbd></button></div>
+ <div class="select"><button aria-label="上一项" id="prev" aria-keyshortcuts="ArrowLeft q">‹</button><button aria-label="下一项" id="next" aria-keyshortcuts="ArrowRight e">›</button></div>
+ </div>
+</div>
+<section id="pair" aria-label="模型对照">
+ <figure><a class="crop drawing" id="before" target="_blank" rel="noopener"><img id="left" alt=""></a><figcaption class="caption"><span><b>A</b><span id="reference">原画</span></span><a id="sheet" target="_blank" rel="noopener">整页原画 ↗</a></figcaption></figure>
+ <figure><a class="crop" id="after" target="_blank" rel="noopener"><img id="right" alt=""></a><figcaption class="caption"><span><b>B</b>新版 · Unity 实机</span><a id="proof" target="_blank" rel="noopener">Blender 渲染 ↗</a></figcaption></figure>
+</section>
+<div class="description"><p id="note"></p><div class="stats" id="stats"></div></div>
+<section id="rack" aria-label="选择装备"></section>
+<footer>
+ <div>← → 或 Q / E 翻页　·　点大图看原图　·　面数按三角形计</div>
+ <div class="resources"><a id="jump" href="Review-web.mp4">从这里播放</a><a href="Parade.png" target="_blank" rel="noopener">模型全览</a><a href="Landing.png" target="_blank" rel="noopener">开局</a><a href="Workshop.png" target="_blank" rel="noopener">车间</a><a href="Encounter.png" target="_blank" rel="noopener">交火测试</a></div>
+</footer>
+<dialog id="player" aria-labelledby="heading">
+<div class="label"><span id="heading">实机短片</span><a href="Review-web.mp4" target="_blank" rel="noopener">打开视频 ↗</a><button id="close">关闭</button></div>
+<video id="reel" preload="metadata" controls muted playsinline src="Review-web.mp4"></video>
+</dialog>
+</main>
+<script>
+"use strict";
+const items = [
+  {"id":"Lancer","name":"枪骑主战坦克","short":"枪骑","type":"装甲","note":"炮塔下缘向外张开，两层弧形装甲接住斜光。每侧 50 片履带包住负重轮，车首保留双孔炮口和拖钩。","near":68168,"far":8208,"sheet":0,"start":0},
+  {"id":"Kite","name":"风隼侦察车","short":"风隼","type":"装甲","note":"压低六轮底盘，挡风玻璃向后倾斜。双联机炮高出驾驶舱，近看能看到雨刮和车窗压条。","near":42364,"far":6258,"sheet":0,"start":5},
+  {"id":"Volley","name":"骤雨火箭车","short":"骤雨","type":"装甲","note":"八轮底盘托住左右两组发射箱。每组六根圆筒各有开口和发射点，射击时可跟着烟迹找到起点。","near":74224,"far":11600,"sheet":0,"start":8.5},
+  {"id":"Mule","name":"拓荒采矿车","short":"拓荒","type":"工程","note":"驾驶室偏到一侧，后方矿斗向两边外扩。采矿时双螺旋滚筒转动，矿石会逐渐堆高。","near":43934,"far":8860,"sheet":0,"start":12.5},
+  {"id":"Rifle","name":"海岸步兵","short":"步兵","type":"步兵","note":"软帽上的双条纹和无线电让轻装步兵更容易辨认。步枪贴肩时，左手托住护木，护膝随小腿移动。","near":31937,"far":0,"sheet":3,"start":16},
+  {"id":"Grenadier","name":"反装甲兵","short":"反装甲","type":"步兵","note":"圆盔、琥珀色风镜和肩甲拉宽上半身轮廓。背包加挂备弹，发射筒的外侧背带为肩甲留出了活动空间。","near":42048,"far":0,"sheet":3,"start":22},
+  {"id":"Bastion","name":"海岬指挥部","short":"指挥部","type":"驻防","note":"环形堡垒向上收拢，顶部伸出一座有斜窗的舰桥。通信桅杆、球形雷达罩和旗帜在俯视时仍清晰可辨。","near":45008,"far":11136,"sheet":1,"start":28},
+  {"id":"Barracks","name":"前沿兵营","short":"兵营","type":"驻防","note":"两座拱顶营房错开入口，门前用沙袋和遮篷围出补给区。弧形屋顶在远处也能与战车厂区分。","near":36056,"far":9976,"sheet":1,"start":32.5},
+  {"id":"Sentry","name":"双联炮台","short":"炮台","type":"驻防","note":"双炮管装在低矮的旋转炮座上，装甲沿座圈层层包覆。切到射击演示能看到炮管后坐。","near":17744,"far":6746,"sheet":1,"start":35.5},
+  {"id":"Relay","name":"脉冲雷达","short":"雷达","type":"驻防","note":"细支架托起凹面天线，背面能看到放射状骨架。盘面持续旋转，旁边的通信塔保持静止。","near":31144,"far":7698,"sheet":1,"start":39},
+  {"id":"Dynamo","name":"涡轮电站","short":"电站","type":"工业","note":"两座收腰冷却塔和铜色弯管围住外露的涡轮。供电不足时，风扇停转，指示灯变暗。","near":36758,"far":8230,"sheet":2,"start":42.5},
+  {"id":"Smelter","name":"熔炼厂","short":"熔炼厂","type":"工业","note":"倾斜的输送带通向炉口，圆形炉身由外部框架托住。炉膛的暖光与青色防护板形成色差。","near":42964,"far":13572,"sheet":2,"start":46},
+  {"id":"Foundry","name":"战车厂","short":"战车厂","type":"工业","note":"跨过拱顶的黄色桁架吊机从高处就能看见。车辆即将出厂时卷帘门升起，露出里面的维修工位。","near":46846,"far":11390,"sheet":2,"start":49.5},
+  {"id":"Beacon","name":"中央中继塔","short":"中继塔","type":"据点","note":"开放式三角桁架把视线引向塔尖的导航灯。占领目标位于地图中央，细支撑之间可以看见身后的地形。","near":15710,"far":4636,"sheet":2,"start":54}
+];
+const $ = id => document.getElementById(id);
+const assets = "../../Assets/Resources/";
+const sheets = ["01-Armour","02-Garrison","03-Industry","04-Infantry"];
+const movie = $("reel"), player = $("player");
+const pad = number => String(number).padStart(2, "0");
+const fmt = new Intl.NumberFormat("zh-CN");
+let current = 0, old = false;
+const cards = items.map((unit,i) => {
+  const card = document.createElement("button");
+  const img = document.createElement("img");
+  img.src = assets+"Forces/Icons/"+unit.id+".png";
+  img.alt = "";
+  card.title = pad(i+1)+"　"+unit.name;
+  card.setAttribute("aria-label",card.title);
+  card.append(img,unit.short);
+  card.onclick = () => show(i);
+  $("rack").append(card);
+  return card;
+});
+function show(index,previous=old,remember=true) {
+  current = (index+items.length)%items.length;
+  old = previous;
+  const unit = items[current], people = unit.sheet===3;
+  const base = "Game/"+unit.id;
+  const paper = assets+"Concepts/"+sheets[unit.sheet]+".png";
+  $("art").setAttribute("aria-pressed",String(!old));
+  $("old").setAttribute("aria-pressed",String(old));
+  $("count").textContent = pad(current+1)+" / "+items.length;
+  $("type").textContent = unit.type;
+  $("name").textContent = unit.name;
+  $("pair").classList.toggle("previous",old);
+  $("pair").classList.toggle("people",people&&!old);
+  $("before").className = "crop"+(old?"":people?" crew":" drawing");
+  $("reference").textContent = old?"旧版 · Unity 实机":people?"步兵原画 · "+(unit.id==="Rifle"?"左侧":"右侧"):"原画 · 局部";
+  $("left").alt = unit.name+" · "+$("reference").textContent;
+  $("left").src = old?base+"-Old.jpg":people?paper:base+"-Art.jpg";
+  $("right").alt = unit.name+" · 新版游戏截图";
+  $("right").src = base+".jpg";
+  $("before").href = old?base+"-Old.jpg":paper;
+  $("after").href = base+".jpg";
+  $("sheet").href = paper;
+  $("proof").href = people?base+"-Fire-Close.jpg":unit.id+"_proof.png";
+  $("proof").textContent = people?"射击特写 ↗":"Blender 渲染 ↗";
+  $("note").textContent = unit.note;
+  const stats = $("stats");
+  stats.replaceChildren();
+  function metric(n,desc) {
+    const count = document.createElement("em");
+    count.textContent = fmt.format(n);
+    stats.append(count,desc);
+  }
+  metric(unit.near,unit.far?"近景":"含装备 · 单档");
+  if (unit.far) metric(unit.far,"远景");
+  $("jump").href = "Review-web.mp4#t="+unit.start;
+  $("jump").textContent = "▶ 从 "+pad(Math.floor(unit.start/60))+":"+pad(Math.floor(unit.start%60))+(unit.start%1?".5":"")+" 播放";
+  cards.forEach((card,i)=>card.setAttribute("aria-current",String(i===current)));
+  document.title = unit.name+" · 寒峡行动";
+  if(remember) {
+    const hash = "#"+unit.id+(old?"/old":"");
+    if (location.hash!==hash) {
+      try { history.replaceState(null,"",hash); }
+      catch { location.hash=hash; }
+    }
+  }
+}
+function restore() {
+  const [id,which] = location.hash.slice(1).split("/");
+  show(Math.max(0,items.findIndex(unit=>unit.id===id)),which==="old",false);
+}
+$("art").onclick = () => show(current,false);
+$("old").onclick = () => show(current,true);
+$("prev").onclick = () => show(current-1);
+$("next").onclick = () => show(current+1);
+window.addEventListener("hashchange",restore);
+document.addEventListener("keydown",event=>{
+  if(event.altKey||event.metaKey||event.ctrlKey||event.isComposing||player.open)return;
+  switch(event.key.toLowerCase()) {
+    case "q":case "arrowleft": show(current-1);break;
+    case "e":case "arrowright": show(current+1);break;
+    case "c":show(current,false);break;
+    case "v":show(current,true);break;
+    default:return;
+  }
+  event.preventDefault();
+});
+function play(start,subject) {
+  if(!player.showModal){location.href="Review-web.mp4#t="+start;return;}
+  $("heading").textContent=subject+" · 66 秒无声实机录制";
+  player.showModal();
+  movie.currentTime=start;
+  movie.play().catch(()=>{});
+}
+$("movie").onclick=()=>play(0,"北岬全览");
+$("jump").onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  play(items[current].start,items[current].name);
+};
+$("close").onclick=()=>player.close();
+player.addEventListener("click",event=>{if(event.target===player)player.close();});
+player.addEventListener("close",()=>movie.pause());
+restore();
+</script>
+</body>
+</html>

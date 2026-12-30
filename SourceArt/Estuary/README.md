@@ -36,7 +36,7 @@
 
 ## 大部队渲染
 
-[ConvoyBake.Run](../../AgentScripts/ConvoyBake.cs) 在播放模式从工程里的车辆、骨架和动画制作 [Convoy.asset](../../Assets/Resources/Front/Convoy.asset)。更换上述资源后再运行。每种步兵有 22 帧三维姿势。车体、炮塔、可后坐的炮管分别打批次，枪炮口跟随姿势或炮塔。远景由 [CompanyView](../../Assets/Scripts/CompanyView.cs) 选择可见实例，近景继续用精细模型与骨骼。视距切换不改变 [Skirmish](../../Assets/Scripts/Skirmish.cs) 中的状态、碰撞和射程。
+仓库随附由 `ConvoyBake.Portable` 生成的 [FieldColumn.asset](../../Assets/Resources/Front/FieldColumn.asset)。有可选人物包时，[ConvoyBake.Run](../../AgentScripts/ConvoyBake.cs) 在播放模式从工程里的车辆、骨架和动画制作 `Convoy.asset`（本地可选）。更换上述资源后再运行。每种步兵有 22 帧三维姿势。车体、炮塔、可后坐的炮管分别打批次，枪炮口跟随姿势或炮塔。远景由 [CompanyView](../../Assets/Scripts/CompanyView.cs) 选择可见实例，近景继续用精细模型与骨骼。视距切换不改变 [Skirmish](../../Assets/Scripts/Skirmish.cs) 中的状态、碰撞和射程。
 
 [FlightView](../../Assets/Scripts/FlightView.cs) 和 [FieldFx](../../Assets/Scripts/FieldFx.cs) 在第一帧战场画面准备弹体与粒子。两种弹体在地面下短暂绘制，关闭阴影，粒子全透明。[ContactChecks.Run](../../AgentScripts/ContactChecks.cs) 要在进入播放模式后的主菜单首先执行，用来核实弹体回收和战局状态。实机首射时长由 [FieldBenchmark](../../Assets/Scripts/FieldBenchmark.cs) 记录。
 

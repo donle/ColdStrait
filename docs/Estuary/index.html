@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1922">
+  <meta name="description" content="寒峡行动 0.3.0 双汊湾离线手册。跟随 80 个单位实际走过的路线，学习分兵渡河、开设分矿和组织增援。">
+  <title>寒峡行动 · 双汊湾　战地手册</title>
+  <link rel="stylesheet" href="handbook.css">
+  <script defer src="routes.js"></script>
+  <script defer src="handbook.js"></script>
+</head>
+<body>
+<header id="top"><div class="frame bar">
+  <a href="#top" class="brand"><svg viewBox="0 0 38 30" width="34" height="28" aria-hidden="true">
+    <path d="M0 11 19 0 38 11V18L19 7 0 18Z" fill="#ffc477"/><path d="M0 23 19 12 38 23V30L19 19 0 30Z" fill="#7ae5ea"/></svg>
+    寒峡行动</a>
+  <nav aria-label="手册章节"><a href="#watch">实机</a><a href="#routes">行军图</a><a href="#economy">分矿</a><a href="#orders">指令</a><a href="#photos">图集</a></nav>
+  <a class="card" href="../reference/Estuary-Commands.pdf" target="_blank" rel="noopener">速查卡　↗</a>
+</div></header>
+<main>
+  <section class="hero"><div class="frame">
+    <p class="small">COLD STRAIT　 /　 36　<span>战地手册　0.3.0</span></p>
+    <h1>双汊湾</h1>
+    <p class="lede">先派一队夺下北岸矿区。剩下的装甲部队走中桥，<br class="wide">还是让步兵涉水，绕到守军身后？</p>
+    <div class="start"><a class="solid" href="#routes">查看行军路线　→</a><a class="ghost" href="#watch">▶　64 秒实录</a></div>
+  </div></section>
+  <div class="setup"><div class="frame">
+    <strong>进入战场</strong><p>从项目的 Builds 文件夹双击 Estuary.app。在主菜单按 <kbd>F6</kbd> 接管已有六座矿站、125 个作战单位和 12 辆矿车的西岸部队。按 <kbd>Enter</kbd> 从四队开局。按 <kbd>F1</kbd>，切到「矿区与扩张」，可练习开矿。</p>
+  </div></div>
+  <section id="watch" class="frame block">
+    <div class="title"><h2><em>01</em> 从第一座分矿到三线交战</h2><a href="Advance-web.mp4">单独打开影片 ↗</a></div>
+    <div class="film">
+      <video id="reel" controls playsinline preload="metadata" poster="Three.jpg" aria-label="双汊湾实机指令演示" src="Advance-web.mp4">可在本地播放器打开 Advance-web.mp4。</video>
+      <div class="chapters">
+        <p class="small">双汊湾　/　实机演示</p>
+        <button data-seek="0"><time>00:00</time>展开横队，指定朝向</button>
+        <button data-seek="5.3"><time>00:05</time>派两队同时开矿</button>
+        <button data-seek="19.7"><time>00:20</time>建前沿兵营，补矿车</button>
+        <button data-seek="27.1"><time>00:27</time>连训五人，设置分路</button>
+        <button data-seek="31.65"><time>00:32</time>八支小队分兵渡河</button>
+        <button data-seek="44.7"><time>00:45</time>争夺中继塔，抢修装甲</button>
+        <p>两局独立对战。片中用脚本触发游戏操作、镜头切换与变速。按钮可跳到对应片段。</p>
+      </div>
+    </div>
+  </section>
+  <section id="routes" class="frame block">
+    <div class="title"><h2><em>02</em> 80 个单位如何过河</h2><span>224 × 154 米　/　上北下南</span></div>
+    <p class="strap">选一条命令，拖动时间轴，或单独跟踪一队。轨迹取自游戏模拟，移除了敌军，便于看清每次分流和收队。</p>
+    <div class="modes" role="group" aria-label="选择路线">
+      <button data-run="0" aria-pressed="true">分兵夺塔</button><button data-run="1" aria-pressed="false">全军过河</button>
+      <button data-run="2" aria-pressed="false">临时封桥</button><button data-run="3" aria-pressed="false">指定浅滩</button>
+    </div>
+    <div class="table">
+      <div class="chart">
+        <div class="map"><img id="satellite" src="Chart.jpg" alt="双汊湾实景俯视图。每条河有三座桥和两处浅滩。">
+          <img id="terrain" src="Relief.png" alt="" hidden>
+          <canvas id="plot" width="1792" height="1232" role="img" aria-label="80 个单位的实测行军轨迹"></canvas>
+          <figure id="lens" hidden aria-describedby="lensHelp">
+            <canvas id="squadView" width="700" height="484" role="img" aria-label="十人小队跟随视图"></canvas>
+            <figcaption id="radius"></figcaption>
+          </figure>
+          <div id="mines" hidden></div>
+          <div class="north" aria-hidden="true">↑ N</div>
+        </div>
+        <div class="transport">
+          <button id="play" aria-label="播放行军回放">▶</button>
+          <button id="back" aria-label="回到出发时刻">↺</button>
+          <input id="scrub" type="range" aria-label="模拟时间" min="0" step=".01" value="0" max="50">
+          <output id="clock" for="scrub">00:00</output>
+          <select id="rate" aria-label="回放速度"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select>
+        </div>
+        <div class="teams" id="teams" role="group" aria-label="按队伍筛选轨迹"></div>
+      </div>
+      <aside class="intel">
+        <div class="small" id="orderCode">行动　/　夺塔</div>
+        <h3 id="runName">先过西河，再分守三塔</h3><p id="runInfo"></p>
+        <p id="brief" class="readout"></p>
+        <div id="traffic" aria-label="各通道首次通过的单位数"></div>
+        <div class="layer"><button id="relief" aria-pressed="false">地形</button><button id="veins" aria-pressed="false">矿区</button><button id="trails" aria-pressed="true">轨迹</button></div>
+        <div id="ground" hidden><span>高地</span><span>湿地</span><span>浅滩</span><span>岩脊</span></div>
+        <p id="mineStatus" aria-live="polite">开启矿区图层，点选矿脉，查看每车收益与前沿阵地建议。</p>
+      </aside>
+    </div>
+    <div class="legend"><span>矩形为战车，圆点为步兵。表中为首次通过各条河道中心的单位数。</span><span>每秒采样 5 次</span></div>
+    <p id="lensHelp">点队号看近景。虚线圈以十人平均位置为中心，半径取第七近的队员到中心的距离。拖动时间轴，观察队伍进桥、并道和重新展开。打开矿区图层时收起近景。</p>
+    <noscript><p>打开脚本可查看分队轨迹。实录、图集和指令速查均能离线使用。</p></noscript>
+    <div class="terrainStrip">
+      <figure><img loading="lazy" src="Span.jpg" alt="中央桥有宽阔的桥面和砼质引道"><figcaption><b>公路与钢桥</b>公路提速 18%，桥面提速 9%。中央桥较宽，适合装甲主力并排行进。</figcaption></figure>
+      <figure><img loading="lazy" src="Bank.jpg" alt="两排浮标间的河床"><figcaption><b>浮标之间的浅滩</b>步兵以常速的 74% 涉水，战车只有 54%。先指定渡口，再按住 Shift 追加对岸目标。</figcaption></figure>
+      <figure><img loading="lazy" src="North.jpg" alt="北桥另一端的中继塔与富矿"><figcaption><b>北桥高地</b>高地视野增加 4 米。湿地让步兵少受 20% 直射伤害。岩脊阻挡直射，火箭车可越障轰击。</figcaption></figure>
+    </div>
+  </section>
+  <section id="economy" class="frame block">
+    <div class="title"><h2><em>03</em> 把矿区变成前沿基地</h2><span>普通矿 8 处　/　富矿 4 处</span></div>
+    <div class="economy">
+      <figure><button class="photo" data-photo="Cargo" aria-label="放大双车作业画面"><img loading="lazy" src="Cargo.jpg" alt="07 号分矿的矿车靠近北侧浅滩作业"></button>
+        <figcaption>在战术地图上指向己方矿区，可查看矿车数量、每车收益和最近 60 秒的交矿收入。</figcaption>
+        <div class="yield"><span>普通矿 <strong>340</strong></span><span>富矿 <strong>510</strong></span><span>指挥部代收 <strong>204</strong></span></div>
+      </figure>
+      <ol class="steps">
+        <li><b>选择护送队</b>从「快速开战」开始。按 <kbd>1</kbd> 选第一队，按 <kbd>O</kbd> 再按 <kbd>Tab</kbd>，左击西岸 07 号矿。预付 920 资金，给建筑和矿车各留一个名额。</li>
+        <li><b>清理工地</b>让护送队抵达，驱逐矿脉附近敌军。正常供电时，熔炼厂开工后约 10 秒完工，附送一辆矿车。开工前按 <kbd>O</kbd> 重选该矿可撤单退款。</li>
+        <li><b>补满两条矿车道</b>选中新熔炼厂，按 <kbd>U</kbd> 增派一辆矿车。两辆即可满采。可单选矿车，右击另一处矿脉分配工作。用 <kbd>F5</kbd> 轮巡矿站。</li>
+        <li><b>向下一座桥推进</b>按 <kbd>B</kbd> 贴近矿站建电站、兵营或战车厂。选定生产建筑再训练，部队从该处出发。右击桥后空地设分路，给矿车留路。</li>
+      </ol>
+    </div>
+  </section>
+  <section id="orders" class="frame block">
+    <div class="title"><h2><em>04</em> 指令与编队</h2><a href="../reference/Estuary-Commands.pdf" target="_blank" rel="noopener">打印单页速查卡 ↗</a></div>
+    <div class="layout"><span>按 <kbd>F1</kbd> 可在游戏中切换键位。Mac 上的 ⌘ 和 Option 分别对应 Ctrl 和 Alt。</span>
+      <div role="group" aria-label="指令键位"><button data-layout="0" aria-pressed="true">经典指令</button><button data-layout="1" aria-pressed="false">WASD 镜头</button></div>
+    </div>
+    <div id="bindings" class="bindings"></div>
+    <p class="strap">按住鼠标右键确认落点，拖动指定朝向，松开后执行。地图上的右击是进攻移动，战场地面上的右击是直接移动。地图打开时，数字键只切换现有编队，保存编队请先关图。</p>
+    <details><summary>F6　接管会战时如何部署六队</summary>
+      <p>第 2 分钟，双方共 249 个移动单位。开场半速，第一队已经选中。按 Tab 查看全局，按住 Ctrl 保持地图打开。右击中桥西侧守住入口，按 2 右击北桥对岸，按 3 右击南桥对岸。前三队各 25 人。第 4 队有 26 人，留作预备队。第 5、6 队各 12 人，保护两翼的矿区。</p>
+      <p>松开 Ctrl，按 Tab 关图。连按两次数字聚焦该队，按 T 恢复常速。此局按「正面交锋」标准难度进行，目标是摧毁敌方指挥部。重开时回到 02:00。进入会战保留原存档，手动保存会替换它。</p>
+    </details>
+    <details><summary>模式、对手与单人存档</summary>
+      <p>「正面交锋」摧毁敌军指挥部。「三塔争夺」占据中继塔，每塔每秒 1 分，争夺时停分。双汊湾先得 360 分获胜，旧地图为 180 分。「基地扩张」仅有指挥部和矿车，先按 B 建熔炼厂恢复全额收入，再建兵营。「坚守防线」抵御八波敌军，守住指挥部五分钟。各模式均可直接摧毁敌军指挥部取胜。</p>
+      <p>前两种模式可调整开局规模。双汊湾最大 80 个作战单位开局，另有一辆矿车。每方最多 144 个移动单位和 72 座建筑，生产队列最多 30 项。三张旧地图保留较小规模。「剧情战役」仍可依序游玩三章。</p>
+      <p>按 Esc 打开单人暂停菜单，保存当前对局。主菜单能继续一个手动存档或回看最近完成的单人对局。0.3 使用独立存档和回放，保留之前的文件。</p>
+    </details>
+    <details><summary>同一局域网双人对战</summary>
+      <p>两边运行同版本。房主选择地图、规则和本机地址，创建房间。另一方填写房主的 IPv4 地址及六位房间码加入。支持正面交锋、三塔争夺和基地扩张，镜头从己方基地朝向对岸。使用 TCP 38917，仅在可信局域网内游玩。房间码用于配对，无公网匹配、身份验证或断线重连。联机局打开菜单时战斗仍在继续。</p>
+    </details>
+  </section>
+  <section id="photos" class="frame block">
+    <div class="title"><h2><em>05</em> 战场图集</h2><span>点开放大　/　← → 切换</span></div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+</main>
+<footer><div class="frame"><span>寒峡行动　/　双汊湾　0.3.0</span><a href="制作与来源.txt">制作与来源</a><a href="#top">返回顶部 ↑</a></div></footer>
+<dialog id="viewer" aria-label="查看实机画面">
+  <div class="zoom"><button id="close" aria-label="关闭大图">×</button><img id="still" alt=""><div>
+    <button id="prev" aria-label="上一张">←</button><p id="description"></p><button id="next" aria-label="下一张">→</button>
+  </div></div>
+</dialog>
+</body>
+</html>

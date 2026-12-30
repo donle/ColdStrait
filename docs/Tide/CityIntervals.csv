@@ -1,0 +1,5 @@
+run,interval,at,ms,afterOrders,beforeCamera,afterCamera,end,input,orderMs,simMs,sceneMs,hudMs,shots,zoom,focused
+city1,industry,21.874,27.000,0.005,0.569,1.329,1.353,21.271,0.000,3.480,1.948,0.028,16-17,20.0,True
+city2,industry,21.874,24.824,0.002,0.538,1.087,1.107,19.077,0.000,3.427,2.011,0.021,16-17,20.0,True
+city3,industry,21.050,17.991,0.002,0.892,2.133,2.182,15.580,0.000,0.000,2.098,0.094,19-19,26.2,True
+city3,industry,21.868,26.024,0.006,1.818,2.551,2.577,21.702,0.000,3.439,0.562,0.186,16-17,20.0,True

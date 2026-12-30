@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081a24">
+  <title>寒峡行动 · 潮门三角洲 | 海陆联战手册</title>
+  <link rel="stylesheet" href="handbook.css">
+  <script defer src="survey.js"></script>
+  <script defer src="plot.js"></script>
+  <script defer src="handbook.js"></script>
+</head>
+<body id="top">
+<header>
+ <div class="frame mast">
+   <a class="brand" href="#top"><svg width="29" height="25" viewBox="0 0 29 25" aria-hidden="true"><path d="M2 12L14 4L27 12" fill="none" stroke="#ffc55d" stroke-width="5"/><path d="M2 21L14 13L27 21" fill="none" stroke="#7be5ed" stroke-width="5"/></svg>寒峡行动</a>
+   <nav aria-label="章节"><a href="#chart">部署海图</a><a href="#start">首战指引</a><a href="#fleet">舰艇与设施</a><a href="#footage">实机演示</a></nav>
+   <a class="cardlink" href="../reference/Tide-Commands.pdf">指令卡 <span>PDF ↗</span></a>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="frame">
+  <div class="locator"><b>51</b> COLD STRAIT &nbsp;/&nbsp; TIDEMOUTH</div>
+  <h1>潮门三角洲</h1>
+  <p class="lead">五条河道汇入内海。舰队从桥下掠过，装甲沿桥面推进。<br>抢下河口油田，或把一支登陆部队送到对手的后方。</p>
+  <div class="actions"><a class="action" href="#chart">规划一场对战 <span>↓</span></a><a class="play" href="#footage"><i></i>观看海陆实战</a></div>
+  <p class="version">0.5.0 &nbsp; / &nbsp; macOS 12+ &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; 海陆部署</p>
+ </div>
+</section>
+<div class="launch"><div class="frame">
+ <b>进入战场</b><p>打开 ColdStrait.app 或 ColdStrait.exe。主菜单按 <kbd>F8</kbd> 选址，按 <kbd>Enter</kbd> 随机开战。</p><a href="快速开始.txt">快速开始 ↗</a>
+</div></div>
+<section class="frame" id="chart">
+ <div class="strap"><span>01</span> OPERATION TABLE</div>
+ <div class="heading"><h2>部署海图</h2><div class="metric">350 × 280 米 &nbsp; / &nbsp; 7 座桥 &nbsp; / &nbsp; 3 处浅滩 &nbsp; / &nbsp; 10 个油田</div></div>
+ <div class="plans" aria-label="推荐开局" id="presets"></div>
+ <div class="desk">
+  <div class="atlas">
+    <div class="maphead"><span id="distance"></span><div class="layers" aria-label="图层"><button id="lots" aria-pressed="false">可用区</button><button id="coasts" aria-pressed="false">港口与滩头</button><button id="resource" aria-pressed="false">分矿</button></div></div>
+    <div class="chartbody">
+     <canvas id="atlas" width="1400" height="1120" tabindex="0" aria-label="潮门三角洲战术图。左击移动当前基地，右击部署对手。数字键一到八选点，Shift 加数字指定对手。金环表示油田。">请使用支持 Canvas 的浏览器打开本地手册。</canvas>
+     <div id="hover" hidden></div>
+    </div>
+    <div class="legend"><span><i class="diamond"></i>我方基地</span><span><i class="diamond red"></i>对手基地</span><span><i class="square"></i>船坞</span><span><i class="circle"></i>油田</span><span><i class="ford"></i>浅滩</span><span>△ 中继塔</span></div>
+    <div class="course"><div><label for="field">对比航程</label><select id="field"></select></div><div class="pair"><strong id="lenA"></strong><strong id="lenB"></strong><span id="edge"></span></div></div>
+    <div class="suggestions" aria-label="油田航程推荐">
+     <button data-course="0">我方最近<b></b></button>
+     <button data-course="1">航程最接近<b></b></button>
+     <button data-course="2">我方最有利<b></b></button>
+    </div>
+    <div class="notice" id="tactic"></div>
+  </div>
+  <div class="options">
+   <div class="rail"><span>基地选址</span><button id="swap">交换双方 ⇄</button></div>
+   <div class="spots" id="sides"><button data-side="0" aria-pressed="true">我方<strong id="a"></strong></button><button data-side="1" aria-pressed="false">对手<strong id="b"></strong></button></div>
+   <p class="help">左击或拖动当前基地，右击指定对手。点金环比较航程，悬停基地查看舰炮射界。两座指挥部自动保持至少 76 米间距。</p>
+   <div class="controlrow"><label for="style">相对位置</label><select id="style"><option>全域随机</option><option>同岸近战</option><option>隔河对峙</option><option>远距发展</option></select><button id="reroll">换对手</button></div>
+   <div class="rail config">战局设定</div>
+   <div class="formgrid">
+   <label>交战规则<select id="rule"><option value="5">油田争夺</option><option value="1">正面交锋</option><option value="2">三塔争夺</option><option value="3">基地扩张</option><option value="4">坚守防线</option></select></label>
+   <label>对手难度<select id="level"><option value="1">新兵</option><option value="2">标准</option><option value="3">精锐</option></select></label>
+   <label>我方编成<select id="force"></select></label>
+   <label>对手编成<select id="rival"><option value="0">跟随我方</option></select></label>
+   <label class="spread">起始陆军<select id="wings"></select></label>
+   </div>
+   <div class="notice" id="goal"></div>
+   <div class="ticket">
+    <label for="code">开局码 <small>T51</small></label>
+    <input id="code" spellcheck="false" autocomplete="off" maxlength="48" aria-describedby="status">
+    <div><button id="apply">载入</button><button class="action" id="copy">复制开局码</button></div>
+    <p id="status" role="status">回到主菜单，按 F8 进入部署页，用 Ctrl + V 或 ⌘ + V 载入。</p>
+   </div>
+  </div>
+ </div>
+ <p class="fine">航线起于对应船坞的下水点，按公开水道计算。基地扩张模式显示的是首座船坞建议位置。“最有利”按对手比我方多走的距离排序。橙区按开局航道及炮舰射程估算，实际开火还需要视野。新建筑、避让和战斗会改变航程。开局码仅保存基地和战局设定，实际开采需在对局中下令。</p>
+</section>
+<section class="frame" id="start">
+ <div class="strap"><span>02</span> FIRST CONTACT</div>
+ <div class="heading"><h2>从西岬出航</h2><button id="example">载入示例开局 ↗</button></div>
+ <p class="fine">第一次指挥舰队，可以在主菜单按 <kbd>F1</kbd>，点「海战」和右上角的「海战演练」。跟随左上角提示，按 <kbd>T</kbd> 从半速切回常速。想自己决定航线和建港顺序，可按下面的步骤直接开始。</p>
+ <div class="guide">
+  <figure><button class="zoom" aria-label="放大布令海图"><img loading="lazy" src="OilOrders.jpg" alt="金色航线通往 01 号油田，青色航线向北延伸到新港"></button><figcaption>开采与建港同时进行。海图上，金线是其他队伍，青线是当前选择。</figcaption></figure>
+  <ol class="steps">
+    <li><h3>先布令，留出思考时间</h3><p>复制“西岬出航”的开局码，在主菜单按 <kbd>F8</kbd> 并粘贴。按 <kbd>Shift + Enter</kbd> 停在第 0 秒。按 <kbd>9</kbd> 选中巡逻艇和登陆艇。</p></li>
+    <li><h3>让巡逻艇拿下 01 号油田</h3><p>右击西北海湾的金环。若两艇都选中，系统会优先派巡逻艇开采，其他艇护航。预留 650 资金，抵达后才扣款。</p></li>
+    <li><h3>从北侧开第二座港口</h3><p>按 <kbd>Tab</kbd> 收起海图，点底部选中栏的登陆艇图标。按 <kbd>Alt + O</kbd>，重开海图，左击北岭海岸。按 <kbd>Enter</kbd> 出发。艇到达后花 760 建港并卸载，船坞完工后可以沿同岸 26 米范围内扩建兵营。</p></li>
+    <li><h3>保住电力和补给</h3><p>按 <kbd>F7</kbd> 轮巡船坞，建造鱼雷艇拦截敌舰。陆军用 <kbd>O</kbd> 开分矿。每座通电的采油台每 5 秒交付 1 批，收入 90。先到 40 批且领先即胜，同分继续争夺。</p></li>
+  </ol>
+ </div>
+</section>
+<section class="frame" id="fleet">
+ <div class="strap"><span>03</span> ORDER OF BATTLE</div>
+ <div class="heading"><h2>舰艇与设施</h2><span class="metric">选择装备查看实机模型和战术用途</span></div>
+ <div class="fleet">
+  <figure><button class="zoom" aria-label="放大装备图"><img id="model" loading="lazy" src="Monitor.jpg" alt="镇海炮舰"></button></figure>
+  <div class="manifest"><div id="roster"></div><div id="spec" aria-live="polite"></div></div>
+ </div>
+ <div class="tactics">
+  <div><span>01 &nbsp;/&nbsp; 断油</span><h3>先拆采油台，还是先打电站？</h3><p>鱼雷艇能沿水道集中攻击平台，遇到浮炮可让炮舰先压制。若对手的兵力在海上，趁机用登陆艇送战车绕到电站旁。电力不足时，采油台和炮台都会停机。</p></div>
+  <div><span>02 &nbsp;/&nbsp; 抢滩</span><h3>一次把多支小队送上岸</h3><p>步兵占 1 格，战车占 3 格。选部队，按 <kbd>Alt</kbd> 右击登陆艇，沿航道 42 米内的空闲空艇会分头接应。选中载兵艇右击内陆，卸载后部队继续推进。沉船会损失搭载部队。</p></div>
+  <div><span>03 &nbsp;/&nbsp; 封河</span><h3>桥面掩护，桥下包抄</h3><p>七座桥可同时通过战车和舰艇。三处浅滩仅供陆军通过，舰船需要绕行。选舰队按 <kbd>R</kbd> 打开指令盘，沿河岸设巡逻点。按住 <kbd>Shift</kbd> 能追加航线。</p></div>
+ </div>
+</section>
+<section class="frame" id="footage">
+ <div class="strap"><span>04</span> FIELD RECORDING</div>
+ <div class="heading"><h2>实机演示</h2><span class="metric">1920 × 1080 &nbsp; / &nbsp; 60 帧录制</span></div>
+ <div class="screening">
+   <video controls playsinline preload="metadata" poster="Basin.jpg" aria-label="实机演示，从分兵出航到内海交战" src="Waterways-web.mp4"></video>
+   <div class="chapters">
+    <h3>舰队出动</h3>
+    <button data-time="0"><b>00:00</b> 基地与海图布令</button>
+    <button data-time="5.94"><b>00:06</b> 分航出港</button>
+    <button data-time="9.8"><b>00:10</b> 油田开采</button>
+    <button data-time="17.6"><b>00:18</b> 运兵与抢滩</button>
+    <button data-time="27.66"><b>00:28</b> 远岸建港与生产</button>
+    <button data-time="34.8"><b>00:35</b> 桥上装甲与桥下舰艇</button>
+    <button data-time="39.7"><b>00:40</b> 内海交火</button>
+    <p>前段来自正常对战指令，省略部分航行等待。最后两段预置双方部队，由游戏实时计算移动与交火。演示音效按游戏事件混合。</p>
+   </div>
+ </div>
+ <div class="gallery" id="gallery"></div>
+</section>
+</main>
+<footer><div class="frame"><span>寒峡行动 &nbsp; / &nbsp; 0.5.0 &nbsp; · &nbsp; 潮门三角洲</span><a href="制作与来源.txt">制作与来源</a><a href="#top">返回顶部 ↑</a></div></footer>
+<dialog id="lightbox" aria-label="截图预览"><button aria-label="关闭预览">×</button><img alt=""><p></p></dialog>
+</body></html>

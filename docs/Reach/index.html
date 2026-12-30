@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>寒峡行动　回澜群岬 · 战术地图与指挥手册</title>
+<link rel="stylesheet" href="handbook.css">
+<script src="survey.js" defer></script>
+<script src="navigation.js" defer></script>
+<script src="handbook.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="手册目录">
+<a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#ffca68" d="M2 13L14 4l12 9-3 4-9-7-9 7z"/><path fill="#6be5eb" d="M4 21l10-8 10 8-3 4-7-6-7 6z"/></svg>寒峡行动</a>
+<a href="#chart">部署图</a><a href="#film">实战</a><a href="#orders">指令</a><a href="#gallery">图集</a>
+<a class="card" href="../reference/Reach-Commands.pdf" target="_blank" rel="noopener">按键卡 PDF ↗</a>
+</nav></header>
+<main id="top">
+<div class="lead">
+<div class="signal">COLD STRAIT　 /　SECTOR 41　　·　　0.4.0</div>
+<h1>回澜群岬</h1>
+<p>三面海岸，十处渡口。把指挥部设在同一片山岭上，或是跨过两道河湾，在远处再建一座车厂。</p>
+<p class="launch">从项目的 Builds 文件夹双击 Reach.app，主菜单按 <kbd>F7</kbd> 自由部署。</p>
+<div class="go"><a href="#chart" class="gold">在地图上布置开局　↓</a><a href="#film">▷　看 82 秒实战</a></div>
+</div>
+<section id="chart">
+<div class="heading"><div><small>01　/　DEPLOYMENT</small><h2>选择两座基地</h2></div><div class="muted">350 × 280 米　　17,007 个落点</div></div>
+<div class="templates" aria-label="示例开局">
+<button data-case="0">北岭三塔</button><button data-case="1">同岸截击</button><button data-case="2">南北拓荒</button><button data-case="3">八队远征</button><button data-case="4">岬角坚守</button>
+<button data-case="5">南湾北进</button><button data-case="6">西岬拓荒</button><button data-case="7">浅滩闪击</button>
+</div>
+<div class="board">
+<div class="sheet">
+<div class="tools">
+<div class="seg"><button data-side="0" aria-pressed="true">我方</button><button data-side="1" aria-pressed="false">对手</button><button data-side="2" aria-pressed="false">规划前哨</button></div>
+<label><input type="checkbox" id="eligible">可用区</label>
+</div>
+<noscript>离线部署图需要 JavaScript。可以在游戏中按 F7 直接选址，或查看<a href="ReachPads.png">完整可用地块图</a>。</noscript>
+<div class="plot">
+<img id="ground" width="1400" height="1120" src="ReconReach.jpg" alt="回澜群岬的山脊、环路、桥梁和浅滩">
+<canvas id="surface" width="1400" height="1120" tabindex="0" aria-label="拖动或点击地图放置基地，数字一到八选择推荐点，按住 Shift 加数字设置对手。方向键移动准星，回车落位。"></canvas>
+</div>
+<div class="legend"><span class="blue">◇ 我方</span><span class="red">◇ 对手</span><span class="amber">◆ 矿脉</span><span>△ 中继塔</span><span class="mint">◎ 前哨</span></div>
+<p id="inspector" class="inspector">左键选址，右键部署对手。触屏请先切换阵营。</p>
+</div>
+<div class="settings">
+<div class="coords"><div><p class="blue" id="homePos"></p><p class="red" id="awayPos"></p></div><button id="swap" title="互换位置，保留编成">⇅ 互换</button></div>
+<p id="range"></p>
+<div class="row"><label for="rule">规则</label><select id="rule"><option>正面交锋</option><option>三塔争夺</option><option>基地扩张</option><option>坚守防线</option></select></div>
+<div class="row"><label for="level">难度</label><select id="level"><option>新兵</option><option>标准</option><option>精锐</option></select></div>
+<div class="row"><label for="size">各方兵力</label><select id="size"></select></div>
+<div class="row"><label for="force">我方编成</label><select id="force"></select></div>
+<div class="row"><label for="enemy">对手编成</label><select id="enemy"></select></div>
+<div id="brief"></div>
+<div class="row"><label for="draw">重选策略</label><select id="draw"><option>全域随机</option><option>同岸近战</option><option>隔河对峙</option><option>远距发展</option></select></div>
+<div class="roll"><button id="both">重选双方</button><button id="opponent">只换对手</button></div>
+<div class="export">
+<label for="code">F7 开局码</label><input id="code" maxlength="48" spellcheck="false" autocomplete="off" autocapitalize="off">
+<div class="roll"><button id="load">读入开局</button><button id="copy" class="gold">复制开局码</button></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+</div>
+</div>
+<div class="plan">
+<div><h3>首轮扩张</h3><p id="supply"></p><p id="posts"></p><button id="undo">撤销前哨</button> <button id="clean">清空规划</button></div>
+<div><h3>争夺目标</h3><div class="row"><label for="compare">目标</label><select id="compare"></select></div><p id="race" aria-live="polite"></p><div class="row"><label for="via">经由</label><select id="via"></select></div><p id="pathNote"></p></div>
+<div><h3>带进游戏</h3><p>复制开局码，游戏主菜单按 <kbd>F7</kbd>，再按 <kbd>⌘ V</kbd>。按 <kbd>Enter</kbd> 开战，单人按 <kbd>Shift + Enter</kbd> 可以先布令。联机由房主选址，使用标准难度、相同编成，限前三种玩法。</p><p>前哨与途经点只用于推演。进游戏后按 <kbd>Shift O</kbd> 设哨，按住 <kbd>Shift</kbd> 右击追加行军点。</p></div>
+</div>
+<details id="spread">
+<summary>比较扩张目标与双方路程</summary>
+<div class="rankHead">
+<div class="seg" role="group" aria-label="选择路程排序"><button data-rank="near" aria-pressed="true">我方最近</button><button data-rank="even" aria-pressed="false">距离接近</button><button data-rank="lead" aria-pressed="false">我方优势</button></div>
+<label><input type="checkbox" id="strategic" checked> 只看富矿、中继塔与前哨</label>
+</div>
+<p>点选一行回到地图看路线。青色代表我方，红色代表对手。条形越短，行军路程越短。车辆和步兵在浅滩的速度不同，路程领先不保证先到。</p>
+<div class="distances" id="distances"></div>
+</details>
+<details><summary>怎样读图与微调位置</summary>
+<p>地图使用游戏中的一米地格。数字 1 到 8 任选推荐点，按住 Shift 加数字设置对手。方向键移动准星，按回车确认。把两座基地放得太近，另一座会自动移到相距至少 76 米的最近可用地块。双击开局码可手动选中复制。</p>
+<p>先选「对手」并勾选「可用区」，可查看当前重选策略下的红色候选区。切换策略会保留现有部署。按 9 或点「只换对手」在候选区内重选。手动选址不受重选策略限制。</p>
+<p>青、红色区域显示指挥部 34 米内的同岸连接。选择「规划前哨」最多标注四处候选雷达，绿色显示 36 米内同岸范围。河湾和桥面不能传递施工范围。可在「比较扩张目标」中查看两军到前哨的路程。可用区按平整度、塔、矿脉和起始建筑估算。矿车道、部队占位、敌情、实际建筑和供电以局内为准。</p>
+<p>悬停矿点或中继塔可比较双方的行军距离。触屏可用「争夺目标」下拉框。青色实线和红色虚线分别来自我方与对方基地。选择「两座基地」可比较不同渡口。</p>
+<p>路线为公开地形上的加权网格估算，优先走公路、避开深水和岩石。它用来比较绕行距离，不含战斗、堵塞和建筑。游戏会按队形、宽度和临时障碍重新寻路。前哨位置随基地变更清空。</p>
+</details>
+</section>
+<section id="film">
+<div class="heading"><div><small>02　/　AFTER ACTION</small><h2>从第一座前哨到八队会战</h2></div><span class="muted">两局实机录制　·　含跳时和变速</span></div>
+<div class="screen">
+<video id="reel" preload="metadata" controls playsinline poster="Battle.jpg" src="Tides-web.mp4"></video>
+<div class="chapters" aria-label="影片章节"></div>
+</div>
+</section>
+<section id="orders">
+<div class="heading"><div><small>03　/　FIELD ORDERS</small><h2>指挥与后勤</h2></div><span class="muted">经典键位　·　⌘ 也可用 Ctrl　·　Option 即 Alt</span></div>
+<div class="orders"></div>
+<p>在部署页选「先布令」，可在第 0 秒用数字切队，按 O 开矿，按 Shift + O 设哨，右击进攻。地图上青线为当前队，金线为其他队，整队目的地旁会标出队号。按 Enter 同时行动。单人交战中还可按 Shift + T 或右击顶部倍率暂停布令。</p>
+<p>指定路线过河时，先右击桥面或浅滩中央，再按住 Shift 右击对岸。友军在同一渡口迎面而行会各自靠右，出桥后再展开。只想守桥就把终点设在桥上。</p>
+<p class="muted">选择 WASD 镜头时，进攻移动、停止、巡逻、坚守分别改为 G、X、L、N。Mac 键盘使用功能键时可能需要同时按住 Fn。</p>
+</section>
+<section id="gallery">
+<div class="heading"><div><small>04　/　CONTACT SHEET</small><h2>战地相册</h2></div><span class="muted">点开原图　·　左右键切换</span></div>
+<div class="filters"></div><div class="photos"></div>
+</section>
+<footer><span>寒峡行动　 /　Apple 芯片 Mac 试玩版</span><a href="制作与来源.txt">制作与来源 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog id="viewer" aria-label="战地相册"><img id="still" alt="实机画面"><div><button id="prev" aria-label="上一张">←</button><span id="caption"></span><button id="next" aria-label="下一张">→</button><button id="dismiss" aria-label="关闭">×</button></div></dialog>
+</body>
+</html>

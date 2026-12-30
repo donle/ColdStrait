@@ -91,10 +91,12 @@ def handbook(root, release):
     html = (guide / "index.html").read_text(encoding="utf8")
     css = (guide / "handbook.css").read_text(encoding="utf8")
     js = (guide / "handbook.js").read_text(encoding="utf8")
-    html = relocate(html, f"从项目的 Builds 文件夹双击 {release}.app",
+    original = "打开 ColdStrait.app 或 ColdStrait.exe。" if release == "Tide" else f"从项目的 Builds 文件夹双击 {release}.app"
+    html = relocate(html, original,
                     f"双击套件中的 {release}.app 即可开始")
     html = relocate(html, "../reference/" + card.name, "../" + card.name)
     if release == "Tide":
+        html = relocate(html, "Windows x64", "Apple 芯片")
         html = relocate(html, 'href="快速开始.txt"', 'href="../快速开始.txt"')
     if release == "Whiteout":
         css = relocate(css, "../../" + BANNER.as_posix(), BANNER.name)
@@ -104,7 +106,12 @@ def handbook(root, release):
     (book / "index.html").write_text(html, encoding="utf8")
     (book / "handbook.css").write_text(css, encoding="utf8")
     copyfile(card, root / card.name)
-    copyfile(guide / "快速开始.txt", root / "快速开始.txt")
+    quick = (guide / "快速开始.txt").read_text(encoding="utf8")
+    if release == "Tide":
+        quick = quick.replace("macOS 12+ 与 Windows x64", "macOS 12+ 和 Apple 芯片")
+        quick = quick.replace("在 Mac 双击 ColdStrait.app，在 Windows 启动 ColdStrait.exe。", "双击 Tide.app。")
+        quick = quick.replace("保留同目录的运行库和数据。源码构建步骤见 docs/README.md。\n", "")
+    (root / "快速开始.txt").write_text(quick, encoding="utf8")
     files = ["制作与来源.txt", "handbook.js"]
     if release == "Tide":
         files.extend(["survey.js", "plot.js", "Waterways.mp4"])

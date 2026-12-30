@@ -1,0 +1,341 @@
+寒峡行动   /   潮门三角洲 0.5.0     Unity 测试记录
+
+以下为同一轮回归测试中各入口执行的结果，省略编译器、临时程序集和机器路径。
+部分场景使用预置单位、自动补兵或双方脚本指令。Defeat 是对局结果。
+CPU 计时与试验模拟耗时不等同于独立程序的渲染帧率。
+
+01    TideSurvey
+      Sites 6592 / 33,471,240 ordered starts / 1882 adjusted / 147 distinct yards / farthest 46.53 / 7 bridges 3 shoals / 100 oil routes / 400 T51 codes
+
+02    TideCoverage
+      PASS 196 HQs (frontier 96), in range 167, inland 29, every navigable square compared. Visible/hidden shipyard checks passed, 57 distinct masks. HQ (-31, 85) nearest (-40, 85) edge 5.22m shots 481 / HQ (20, 89) nearest (-16, 96) edge 32.89m shots 0
+
+03    TideBriefs
+      Accepted 1503/2400 settings. T51/-117,72/87,-88/5241 油田争夺 900 ticks | T51/-117,72/20,89/5241 油田争夺 900 ticks | T51/34,-41/121,47/2262 三塔争夺 900 ticks | T51/-117,72/-113,-4/1243 正面交锋 900 ticks | T51/-46,-94/20,89/3211 基地扩张 900 ticks | T51/-117,72/-31,85/1241 正面交锋 900 ticks | T51/20,89/87,-88/4211 坚守防线 900 ticks
+
+04    TideCoasts
+      survey 1506 pairs. Bad input=0 missed=0/1482 displaced=0 invalid preview=0 shore mismatch=0 no pads=0 unreachable=
+
+05    TideCoasts.Beach
+      beaches=2883 missing=0 shallow=490 opposite=0 farthest=53.71
+
+06    TideChecks
+      PASS T51/20,89/-109,-62/1241 launched=6s oil=20s (+540) landed=44s reboard=1s soldiers/vehicle=6/8
+
+07    TideChecks.Dock
+      PASS dock, battery, production, +84 shore pads
+
+08    TideChecks.Bridge
+      PASS bridge crossings with parked tanks 14 (-47.18, 40.61) (-52.52, 79.93) (44.71, 41.03) (53.22, -5.48) (115.32, -11.05) (-4.89, -54.85) (-66.00, -9.00)
+
+09    TideAllLots.Part01
+      LOTS start=0 count=1024 mobile=165888 ships=4096 cargo=12288 exact=110 separation=87.00 widest=52 opening=T51/-105,-100/-57,-41/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=2048 failed=0 bad=0
+
+10    TideAllLots.Part02
+      LOTS start=1024 count=1024 mobile=165888 ships=4096 cargo=12288 exact=119 separation=84.86 widest=55 opening=T51/52,-70/-16,-104/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=2048 failed=0 bad=0
+
+11    TideAllLots.Part03
+      LOTS start=2048 count=1024 mobile=165888 ships=4096 cargo=12288 exact=232 separation=83.24 widest=51 opening=T51/28,-42/-16,-104/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=2048 failed=0 bad=0
+
+12    TideAllLots.Part04
+      LOTS start=3072 count=1024 mobile=165888 ships=4096 cargo=12288 exact=324 separation=77.20 widest=50 opening=T51/-115,-15/-115,61/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=2048 failed=0 bad=0
+
+13    TideAllLots.Part05
+      LOTS start=4096 count=1024 mobile=165888 ships=4096 cargo=12288 exact=200 separation=84.59 widest=53 opening=T51/-108,54/-32,65/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=2048 failed=0 bad=0
+
+14    TideAllLots.Part06
+      LOTS start=5120 count=1024 mobile=165888 ships=4096 cargo=12288 exact=206 separation=86.37 widest=50 opening=T51/-31,85/45,85/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=2048 failed=0 bad=0
+
+15    TideAllLots.Part07
+      LOTS start=6144 count=448 mobile=72576 ships=1792 cargo=5376 exact=14 separation=79.61 widest=49 opening=T51/73,103/9,62/1282 isolated=0 blocked=0 collision=0 wrong=0 trucks=896 failed=0 bad=0
+
+16    TideRoutes
+      PASS dock and ground revisions independent, 2 blocked units detoured in 119 ticks, 2 distant routes kept, 2 reopened
+
+17    TideRoutes.Banks
+      PASS 1600 paths 25 bank pairs, margins 2/6, varied crossing costs, zero-length 0, longest 383.1m
+
+18    TideCorridor
+      Tide routes=160 steps=12016 signature=1586705830 | Reach routes=160 steps=10752 signature=-1163245875 | Delta routes=160 steps=8336 signature=35403816
+
+19    TideDispatch
+      walks 6 visited=11496 side 0, 135 troops. First 4.47, avg 3.98ms. Berths 1.26, dispatch 2.68. 65 via (75.00, -84.00) 30 via (60.80, -82.83) 15 via (67.13, -72.87) 2 via (96.00, -98.00) 20 via (88.40, -70.72) 3 via (52.67, -81.33)
+      walks 6 visited=9814 side 1, 135 troops. First 4.26, avg 4.13ms. Berths 1.68, dispatch 2.34. 25 via (-105.00, 63.00) 24 via (-94.54, 74.92) 28 via (-111.00, 64.00) 28 via (-100.54, 53.93) 24 via (-86.38, 65.42) 6 via (-84.17, 67.33)
+
+20    TideDispatch.Redirect
+      PASS 320 redirects, 135 units, digest 767750512, mean 3.017ms median 3.161ms p95 4.203ms slowest 7.036ms
+
+21    TideStalls.Long
+      industry 3450 over6=1 P95=2.47 peak=6.13 sites=133
+      172 5.77s 6.1ms v4/5 +0/0 n432->432 sites 72+72
+
+22    TideConvoys
+      river n=14 at=28 under=2451 moving=0 far=0 worst=0.2 spacing=4.9 cpu=101ms peak=0.72ms
+      line n=14 at=9 under=0 moving=0 far=0 worst=0.2 spacing=4.9 cpu=27ms peak=0.16ms
+      return n=14 at=37 under=2458 moving=0 far=0 worst=12.3 spacing=3.8 cpu=105ms peak=0.94ms
+      opposed n=24 at=43 under=5262 moving=0 far=0 worst=2.1 spacing=3.9 cpu=226ms peak=1.97ms
+
+23    TideConvoys.Gathering
+      n=48 at=69 under=7962 moving=0 far=0 worst=0.2 spacing=4.8 cpu=748ms peak=4.95ms
+
+24    TideConvoys.Oil
+      oil broken=0 shortest=2 n=8 at=32 under=1235 moving=0 far=0 worst=0.1 spacing=4.8 cpu=53ms peak=0.70ms
+
+25    TideJam
+      dispatch 660
+      72.0 (58.07, 84.38) heading -90 goal=(58.07, 84.38) route=
+      Cutter (59.95, 66.93) to (60.00, 67.00) course=35 moving=False path=0
+      Ferry (-134.27, 58.91) to (-134.27, 58.91) course=0 moving=False path=0
+      Torpedo (72.95, 80.89) to (73.00, 81.00) course=26 moving=False path=0 PASS t=72.3
+
+26    TideTactics
+      PASS 5-ship screen, Cutter opened 09, +180/10s powered, +0/10s low power, 6 landed, pier (40.00, 126.00) barracks (15.00, 121.00) trained
+
+27    TideTactics.Convoy
+      PASS batch=False, 4 ferry landings, 32 berths 30 troops. Embark 32s, delivery 54s, nearest objective 6.1
+
+28    TideTactics.Wing
+      PASS batch=True, 4 ferry landings, 32 berths 18 troops. Embark 43s, delivery 63s, nearest objective 6.1
+
+29    TidePassages
+      Unload 0-47, missing=0 mean=50.3s max=89.0s >18s delay=0
+
+30    TidePassages.Coast
+      Unload 48-95, missing=0 mean=46.0s max=85.0s >18s delay=0
+
+31    TidePassages.Charter
+      Charter 0-47, missing=0 mean=49.6s max=81.0s >18s delay=0
+
+32    TidePassages.Voyage
+      Charter 48-95, missing=0 mean=45.3s max=82.0s >18s delay=0
+
+33    TidePassages.Fields
+      Prospect 0-47, missing=0 mean=33.8s max=62.0s >18s delay=0
+
+34    TideMining
+      fixed=False opened=18 paid=18 rich=6 hq=18 longest=89s missing=0 contested=0
+
+35    TideMining.Home
+      fixed=True opened=18 paid=18 rich=6 hq=18 longest=88s missing=0 contested=0
+
+36    TideOil
+      PASS 192 codes, 40/40 overtime -> 40/41 defeat, 2 rigs -> victory 100s, 0 on power cut then +90. T51/-117,72/87,-88/5241
+
+37    TideOil.Active
+      Regular active=True Victory Petroleum at 80.0s score=41/19 sites=5/3 accepted=6 enemy battery=2 torpedo=3 sunk/defeated=0
+
+38    TideOil.Opponent
+      Recruit active=False Defeat Petroleum at 145.0s score=0/41 sites=0/2 accepted=0 enemy battery=0 torpedo=1 sunk/defeated=7 | Regular active=False Defeat Petroleum at 115.0s score=0/40 sites=0/3 accepted=0 enemy battery=2 torpedo=4 sunk/defeated=7 | Veteran active=False Defeat Petroleum at 100.0s score=0/44 sites=0/5 accepted=0 enemy battery=0 torpedo=3 sunk/defeated=7
+
+39    TideAction
+      T51/-117,72/87,-88/2242 Victory Score 211.0s score 360/174 towers=3 kills=93 orders=74 oil=3 +4050 ships=4 landing=True base=False trained=False shots=41 max=117 replay=-1724259488
+
+40    TideAction.Frontier
+      T51/-117,72/87,-88/3211 Victory Command 218.6s score 0/0 towers=0 kills=36 orders=64 oil=2 +3420 ships=1 landing=False base=False trained=False shots=51 max=54 replay=-1373077122
+
+41    TideAction.Armour
+      T51/-117,72/87,-88/1242 Defeat Command 258.2s score 0/0 towers=1 kills=105 orders=107 oil=2 +5040 ships=3 landing=True base=True trained=True shots=20 max=130 replay=671123061
+
+42    TideAction.Assault
+      T51/-117,72/87,-88/1241 Defeat Command 253.5s score 0/0 towers=1 kills=111 orders=101 oil=2 +4500 ships=3 landing=True base=True trained=True shots=16 max=129 replay=886360618
+
+43    TideAction.Siege
+      T51/-117,72/87,-88/4211 Victory Evacuated 300.0s score 0/0 towers=0 kills=85 orders=108 oil=3 +5580 ships=4 landing=True base=False trained=False shots=34 max=103 replay=1997493047
+
+44    TideMatches
+      04 T51/70,-89/39,95/1241 192s Defeat dock=1 naval=9/9 oil=3/+4860 land=1 pickup=116 shots=43 bat=True mobile=90 blocked=0 score=0
+      05 T51/-25,85/56,95/2241 109s Defeat dock=1 naval=7/8 oil=2/+1980 land=2 pickup=48 shots=161 bat=True mobile=80 blocked=0 score=169
+      06 T51/50,-75/-31,68/3211 114s Defeat dock=1 naval=6/6 oil=2/+1800 land=1 pickup=38 shots=0 bat=True mobile=22 blocked=0 score=0
+      07 T51/-102,64/82,-96/4211 132s Defeat dock=1 naval=9/9 oil=3/+3690 land=1 pickup=58 shots=10 bat=True mobile=68 blocked=0 score=0
+      CPU 1616 ms
+
+45    TideMatches.Recruit
+      00 T51/-88,-93/44,110/1141 294s Defeat dock=1 naval=4/5 oil=1/+4860 land=2 pickup=161 shots=84 bat=False mobile=68 blocked=0 score=0
+      01 T51/77,100/4,59/2141 160s Defeat dock=1 naval=4/5 oil=1/+2700 land=2 pickup=42 shots=208 bat=False mobile=65 blocked=0 score=360
+      02 T51/68,-87/89,9/3111 132s Defeat dock=1 naval=3/3 oil=1/+1710 land=1 pickup=13 shots=0 bat=False mobile=15 blocked=0 score=0
+      03 T51/143,48/-94,-99/4111 205s Defeat dock=1 naval=4/4 oil=1/+3510 land=2 pickup=82 shots=11 bat=False mobile=60 blocked=0 score=0
+      CPU 1729 ms
+
+46    TideMatches.Veteran
+      08 T51/72,92/-130,70/1341 164s Defeat dock=1 naval=11/14 oil=4/+6930 land=2 pickup=73 shots=43 bat=True mobile=79 blocked=0 score=0
+      09 T51/55,94/-24,70/2341 158s Defeat dock=1 naval=6/8 oil=4/+5400 land=4 pickup=77 shots=70 bat=False mobile=122 blocked=0 score=360
+      10 T51/-56,-64/63,-76/3311 129s Defeat dock=1 naval=6/6 oil=3/+2790 land=0 pickup=64 shots=0 bat=True mobile=42 blocked=0 score=0
+      11 T51/-122,68/74,-81/4311 115s Defeat dock=1 naval=12/12 oil=4/+3690 land=1 pickup=41 shots=65 bat=True mobile=80 blocked=0 score=0
+      CPU 2011 ms
+
+47    TideBlockade
+      T51/-117,72/20,89/1241 Armour start=42s Victory at 118.4s HQ=1942/-128 shore=36.7 near=150 fleet=1 monitor=0 landed=0 navalShots=0/0/0 accepted=18 replay=-665416727
+      T51/-117,72/20,89/1241 Offshore start=42s Defeat at 277.1s HQ=-13/2000 shore=36.7 near=36 fleet=12 monitor=7 landed=0 navalShots=94/88/0 accepted=42 replay=-1710404275
+      T51/-117,72/20,89/1241 Pincer start=42s Defeat at 201.7s HQ=-5/2000 shore=36.7 near=36 fleet=13 monitor=6 landed=100 navalShots=49/32/0 accepted=42 replay=-1659599497
+      T51/-117,72/87,-88/1241 Armour start=42s Defeat at 131.3s HQ=-35/2000 shore=19.6 near=290 fleet=1 monitor=0 landed=0 navalShots=4/0/0 accepted=20 replay=1743705318
+      T51/-117,72/87,-88/1241 Offshore start=42s Defeat at 245.6s HQ=-34/2000 shore=19.6 near=28 fleet=13 monitor=7 landed=0 navalShots=117/81/0 accepted=39 replay=497261795
+      T51/-117,72/87,-88/1241 Pincer start=42s Defeat at 230.3s HQ=-36/2000 shore=19.6 near=33 fleet=13 monitor=7 landed=0 navalShots=107/61/0 accepted=44 replay=748605068
+      T51/-117,72/-113,-4/1243 Armour start=42s Victory at 97.1s HQ=1390/-10 shore=20.2 near=110 fleet=1 monitor=0 landed=0 navalShots=4/0/0 accepted=15 replay=1553671636
+      T51/-117,72/-113,-4/1243 Offshore start=42s Defeat at 148.0s HQ=-150/1734 shore=20.2 near=20 fleet=11 monitor=6 landed=0 navalShots=113/47/3 accepted=30 replay=139164030
+      T51/-117,72/-113,-4/1243 Pincer start=42s Defeat at 84.1s HQ=-17/2000 shore=20.2 near=49 fleet=8 monitor=5 landed=0 navalShots=23/8/0 accepted=24 replay=1864325939
+
+48    TideBlockade.Inlets
+      T51/-117,72/-31,85/1241 Armour start=42s Victory at 78.4s HQ=1942/-57 shore=9.0 near=100 fleet=1 monitor=0 landed=0 navalShots=0/0/0 accepted=15 replay=-1697146849
+      T51/-117,72/-31,85/1241 Offshore start=42s Victory at 102.1s HQ=2000/-28 shore=9.0 near=12 fleet=10 monitor=6 landed=0 navalShots=65/22/7 accepted=25 replay=1298415071
+      T51/-117,72/-31,85/1241 Pincer start=42s Victory at 77.0s HQ=2000/-44 shore=9.0 near=16 fleet=8 monitor=4 landed=0 navalShots=28/8/1 accepted=21 replay=491711579
+      T51/-117,72/-137,-7/1241 Armour start=42s Defeat at 147.0s HQ=-13/1692 shore=9.4 near=112 fleet=1 monitor=0 landed=0 navalShots=4/0/0 accepted=18 replay=-372789012
+      T51/-117,72/-137,-7/1241 Offshore start=42s Defeat at 161.6s HQ=-13/2000 shore=9.4 near=22 fleet=8 monitor=7 landed=0 navalShots=80/66/6 accepted=29 replay=1958373688
+      T51/-117,72/-137,-7/1241 Pincer start=42s Defeat at 83.6s HQ=-8/2000 shore=9.4 near=22 fleet=8 monitor=4 landed=0 navalShots=24/10/0 accepted=22 replay=1819988173
+      T51/-117,72/-46,-28/1241 Armour start=42s Victory at 90.0s HQ=2000/-16 shore=9.5 near=157 fleet=1 monitor=0 landed=0 navalShots=6/0/0 accepted=16 replay=712447879
+      T51/-117,72/-46,-28/1241 Offshore start=42s Defeat at 229.1s HQ=-54/2000 shore=9.5 near=23 fleet=10 monitor=7 landed=0 navalShots=82/50/2 accepted=38 replay=-444634143
+      T51/-117,72/-46,-28/1241 Pincer start=42s Victory at 93.6s HQ=2000/-8 shore=9.5 near=16 fleet=10 monitor=5 landed=86 navalShots=11/6/0 accepted=27 replay=-816430462
+      T51/-117,72/28,122/1241 Armour start=42s Victory at 125.1s HQ=1942/-107 shore=10.3 near=158 fleet=1 monitor=0 landed=0 navalShots=0/0/0 accepted=19 replay=-1955196485
+      T51/-117,72/28,122/1241 Offshore start=42s Defeat at 257.4s HQ=-24/2000 shore=10.3 near=16 fleet=7 monitor=5 landed=0 navalShots=82/52/4 accepted=39 replay=-734281690
+      T51/-117,72/28,122/1241 Pincer start=42s Victory at 122.7s HQ=2000/-34 shore=10.3 near=16 fleet=9 monitor=6 landed=0 navalShots=46/22/1 accepted=34 replay=-1827125686
+
+49    TideBlockade.Proof
+      T51/-117,72/-31,85/1241 Armour start=42s Victory at 78.4s HQ=1942/-57 shore=9.0 near=100 fleet=1 monitor=0 landed=0 navalShots=0/0/0 accepted=15 replay=-1697146849
+      0s Build Dynamo (-127, 66)
+      0s Build Relay (-132, 74)
+      0s Buy Lancer
+      0s Buy Lancer
+      10s Buy Volley
+      18s Buy Volley
+      28s Buy Volley
+      40s Buy Volley
+      42s Attack (-31, 85) x45
+      55s Buy Volley
+      60s Attack (-31, 85) x44 HQ
+      62s Scan (-31, 85)
+      70s Buy Volley
+      71s Repair (-45, 83)
+      78s Attack (-31, 85) x19 HQ
+
+      T51/-117,72/-31,85/1241 Offshore start=42s Victory at 102.1s HQ=2000/-28 shore=9.0 near=12 fleet=10 monitor=6 landed=0 navalShots=65/22/7 accepted=25 replay=1298415071
+      0s Build Dynamo (-127, 66)
+      0s Build Relay (-132, 74)
+      0s Prospect (-150, 54) x1
+      0s Buy Torpedo
+      0s Buy Cutter
+      10s Buy Monitor
+      18s Buy Monitor
+      28s Buy Monitor
+      32s Buy Torpedo
+      40s Buy Monitor
+      42s Attack (-31, 85) x5
+      49s Buy Cutter
+      50s Buy Torpedo
+      54s Attack (-31, 85) x6
+      62s Scan (-31, 85)
+      66s Attack (-31, 85) x7 HQ
+      70s Buy Monitor
+      70s Buy Torpedo
+      71s Repair (-43, 95)
+      78s Attack (-31, 85) x8
+      85s Buy Monitor
+      90s Attack (-31, 85) x9 HQ
+      90s Buy Torpedo
+      100s Buy Monitor
+      102s Attack (-31, 85) x10 HQ
+
+      T51/-117,72/-31,85/1241 Pincer start=42s Victory at 77.0s HQ=2000/-44 shore=9.0 near=16 fleet=8 monitor=4 landed=0 navalShots=28/8/1 accepted=21 replay=491711579
+      0s Build Dynamo (-127, 66)
+      0s Build Relay (-132, 74)
+      0s Prospect (-150, 54) x1
+      0s Buy Torpedo
+      0s Buy Cutter
+      10s Buy Monitor
+      18s Buy Monitor
+      28s Buy Monitor
+      32s Buy Torpedo
+      40s Buy Monitor
+      42s Attack (-31, 85) x5
+      42s Attack (-31, 85) x40
+      49s Buy Cutter
+      50s Buy Torpedo
+      54s Attack (-31, 85) x6
+      60s Attack (-31, 85) x39 HQ
+      62s Scan (-31, 85)
+      66s Attack (-31, 85) x7 HQ
+      70s Buy Monitor
+      70s Buy Torpedo
+      71s Repair (-47, 83)
+
+50    TideLink
+      Tide LAN local T51/-117,72/87,-88/1252 4200 ticks 42 checks, 2/2 produced, 2250/2160 petroleum, 8/8 embarked, unloaded at 2190/2550, state 33300992 Running/Running yards=1/2 batches=0/0 first=660/1470
+
+51    TideLink.Oil
+      Tide LAN local T51/-117,72/87,-88/5252 6450 ticks 62 checks, 2/2 produced, 3600/3510 petroleum, 8/8 embarked, unloaded at 2190/2550, state -308062347 Victory/Defeat yards=2/2 batches=40/39 first=660/1470
+
+52    ReachCodes
+      PASS 8704 round trips, 26 invalid inputs, multiplayer restrictions and default opening
+
+53    ReachChecks.Geography
+      PASS 17007 sites x 6 lots, islands 0/4791/4034/8182, 69 rocks, 6 bridges and 4 fords, 10 locked-home cases
+
+54    ReachChecks.Deployment
+      PASS 162 pairs. 26188 mobile spawns, max radius 49 m, no trapped or overlapping units
+
+55    TideLesson
+      PASS F1 navy drill: 01+02+09 wells, cancel and rebuild, expedition (40.00, 126.00) bank 2, cargo off, guard and power at 71.4s, 21/11, Victory at 105.0s 40/25 T, regular hidden, custom landing, port first, cancel & dismiss
+
+56    TideOpening
+      PASS 9 RMB 01 + Tab, filter ferry, Alt+O Tab, coast (40.00, 126.00), pending oil 0, paid after arrival, Enter, F7
+
+57    TideControls
+      PASS F8 T51/-117,72/87,-88/5241 2 HQs, live gun range, RMB/LMB oil cues, compare 10 fields, F6/F7/F8, 9, 40+2, yard purchase, branch & local, J, Ctrl+5, O oil/landing via chart, Alt O voyage, Alt U, battery, guide, wheel, checkpoint 651864729, Alt+RMB 3 ships
+
+58    ReachControls
+      PASS F7 compare 23 approaches, locked home, unique rival, 9, 1 Shift+6 Esc, arbitrary pair (98.00, 63.00) & (-32.00, -93.00), Shift+O Tab, O, 20 veins, Alt R / Shift Alt R, Home, Shift Space, Space, four teams, save / restore -119955464 projection 0.0005
+
+59    RecordChecks.Verify
+      PASS: legacy save and replay preserved, 6 damaged saves rejected without losing match, overwrite and full restore: 28 orders / 2640 ticks, 8 selected, 1911231656, 21851 chars | PASS: controller resumed, 8 selected, Line, 2640 ticks, save available=True
+
+实机界面检查   /   取标准面板与放大面板两档
+
+TIDE.AUDIT OilOpening 1280x800 (放大), OilRush, selected=0, zoom=31.6, HUD=12.23%, friendly mobiles in clear view=43/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT OilPlatform 1280x800 (放大), OilRush, selected=1, zoom=8.2, HUD=15.11%, friendly mobiles in clear view=1/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Beachhead 1280x800 (放大), OilRush, selected=1, zoom=12.0, HUD=15.11%, friendly mobiles in clear view=7/49, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.SUCCESS
+TIDE.SHORE T51/-117,72/-31,85/1241 对手基地    /    外缘距航道 5.2 米    /    炮舰可从橙区开火，需有视野
+TIDE.SHORE T51/-117,72/20,89/1241 对手基地    /    外缘距航道 32.9 米    /    超出舰炮 23 米射程
+TIDE.SHORE Live 对手基地    /    外缘距航道 3.4 米    /    炮舰可从橙区开火，需有视野    /    仅计可见设施
+TIDE.SUCCESS
+TIDE.AUDIT FirstTask 1920x1080 (标准), OilRush, selected=0, zoom=31.0, HUD=9.20%, friendly mobiles in clear view=43/43, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT FirstOil 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=25/43, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT NewCutter 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=25/43, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Launching 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=15.08%, friendly mobiles in clear view=36/43, widgets=13, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT SecondOil 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=1/44, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Expedition 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=0/44, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Guard 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=1/44, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT ThirdOil 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=0/45, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT LessonEnd 1920x1080 (标准), OilRush, selected=1, zoom=31.0, HUD=11.10%, friendly mobiles in clear view=1/51, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.LESSON 78.6 23/13
+TIDE.SUCCESS
+TIDE.AUDIT FirstTask 1280x800 (放大), OilRush, selected=0, zoom=31.6, HUD=13.98%, friendly mobiles in clear view=43/43, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT FirstOil 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=23/43, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT NewCutter 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=23/43, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Launching 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=22.92%, friendly mobiles in clear view=31/43, widgets=13, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT SecondOil 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=0/44, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Expedition 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=0/44, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Guard 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=1/44, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT ThirdOil 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=0/45, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT LessonEnd 1280x800 (放大), OilRush, selected=1, zoom=31.6, HUD=16.86%, friendly mobiles in clear view=1/51, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.LESSON 78.6 23/13
+TIDE.SUCCESS
+TIDE.SHORE T51/-117,72/-31,85/1241 对手基地    /    外缘距航道 5.2 米    /    炮舰可从橙区开火，需有视野
+TIDE.SHORE T51/-117,72/20,89/1241 对手基地    /    外缘距航道 32.9 米    /    超出舰炮 23 米射程
+TIDE.SHORE Live 对手基地    /    外缘距航道 3.4 米    /    炮舰可从橙区开火，需有视野    /    仅计可见设施
+TIDE.SUCCESS
+TIDE.AUDIT Start 1920x1080 (标准), Assault, selected=0, zoom=31.0, HUD=7.55%, friendly mobiles in clear view=43/43, widgets=9, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Army 1920x1080 (标准), Assault, selected=40, zoom=31.0, HUD=10.32%, friendly mobiles in clear view=43/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Shipyard 1920x1080 (标准), Assault, selected=1, zoom=31.0, HUD=12.49%, friendly mobiles in clear view=37/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Supply 1920x1080 (标准), Assault, selected=1, zoom=31.0, HUD=12.49%, friendly mobiles in clear view=37/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Harbour 1920x1080 (标准), Assault, selected=2, zoom=10.0, HUD=9.88%, friendly mobiles in clear view=2/43, widgets=9, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Close 1920x1080 (标准), Assault, selected=1, zoom=5.6, HUD=9.45%, friendly mobiles in clear view=2/43, widgets=9, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Frontier 1920x1080 (标准), Frontier, selected=0, zoom=24.0, HUD=6.83%, friendly mobiles in clear view=1/1, widgets=8, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT MaxInitial 1920x1080 (标准), Control, selected=0, zoom=34.0, HUD=8.62%, friendly mobiles in clear view=83/83, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT MaxSelected 1920x1080 (标准), Control, selected=80, zoom=34.0, HUD=11.18%, friendly mobiles in clear view=83/83, widgets=11, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Legacy 1920x1080 (标准), Assault, selected=0, zoom=31.0, HUD=10.10%, friendly mobiles in clear view=41/41, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.SUCCESS
+TIDE.AUDIT OilOpening 1920x1080 (标准), OilRush, selected=0, zoom=31.0, HUD=8.05%, friendly mobiles in clear view=43/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT OilPlatform 1920x1080 (标准), OilRush, selected=1, zoom=8.2, HUD=9.94%, friendly mobiles in clear view=1/43, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT Beachhead 1920x1080 (标准), OilRush, selected=1, zoom=12.0, HUD=9.94%, friendly mobiles in clear view=7/49, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.AUDIT OilRace 1920x1080 (标准), OilRush, selected=2, zoom=22.0, HUD=10.38%, friendly mobiles in clear view=1/52, widgets=10, events=1, InputSystem=True, issues=[]
+TIDE.RESULT 我方交付 40 批，对手交付 37 批。已取得油田控制权。
+TIDE.SUCCESS

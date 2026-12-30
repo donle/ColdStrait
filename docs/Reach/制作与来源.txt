@@ -1,0 +1,41 @@
+寒峡行动  /  回澜群岬                                      0.4.0
+
+开发和制作
+
+本作使用 Unity 6000.7.1f1 和 Universal Render Pipeline 17.7。
+两军车辆、防御设施、港口建筑、渡轮、侦察机与步兵配件在项目中制作。
+回澜群岬的三片海岸、道路、高地、岩石、渡口和部署地块由项目内的地形脚本生成。
+沿用双汊湾的两型钢桥、浅滩浮标、富矿矿脉、湿地植被和河岸材质。
+演示影片由 Unity 独立程序按脚本操作录制，含两段战局、镜头切换和对局加速。
+「会战接管」由游戏内的建造、生产和调动指令生成，按对局规则复现前两分钟。
+手册的部署区和厂址来自战场数据。路线与前哨位置是离线估算，实际以局内为准。
+战场、军械库和部队指令在运行时渲染。菜单及战役插画使用 ImageGen 制作。
+本作使用 Sound 生成的原创配乐及机械与交火音效，并使用程序合成的环境声与短音效。
+简体中文优先使用系统字体。
+
+人物、动作与步枪
+
+以下资源来自 Unity Asset Store，以整合进游戏的形式使用。
+Survivalist character — Slayver
+https://assetstore.unity.com/packages/3d/characters/survivalist-character-181470
+
+Human Soldier Animations FREE — Kevin Iglesias
+https://assetstore.unity.com/packages/3d/animations/human-soldier-animations-free-340690
+
+Rifle HK416 - Free — Gece Studio
+https://assetstore.unity.com/packages/3d/props/guns/rifle-hk416-free-351370
+
+环境
+
+Poly Haven　CC0　https://polyhaven.com/license
+Pine Sapling Small — Rico Cilliers 与 Rob Tuytel
+https://polyhaven.com/a/pine_sapling_small
+
+Rock Moss Set 01 — Kless Gyzen
+https://polyhaven.com/a/rock_moss_set_01
+
+Coast Rocks 03 — Rico Cilliers 与 Rob Tuytel
+https://polyhaven.com/a/coast_rocks_03
+
+Wooden Crate 01 — James Ray Cock
+https://polyhaven.com/a/wooden_crate_01

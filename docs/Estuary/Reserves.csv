@@ -1,0 +1,13 @@
+earliestOffensiveSeconds,mode,difficulty,startingCombatUnits,result,reason,seconds,waves,usScore,aiScore,ourPeakMines,aiPeakMines,ourPeakSites,activeLines,income,peakArmy,peakCombined,blocked,kills,losses,usHQ,aiHQ,cpuSeconds
+0,Assault,Recruit,80,Victory,Command,116.9,0,0,0,6,2,22,7,40120,90,173,0,90,74,2000,-54,0.92
+0,Control,Recruit,80,Victory,Score,222.2,4,360,231,5,2,21,5,95710,133,177,0,93,74,2000,2000,1.63
+150,Assault,Recruit,80,Victory,Command,230.0,1,0,0,6,2,22,6,124950,144,239,0,103,69,2000,-141,2.37
+240,Frontier,Recruit,0,Victory,Command,287.7,3,0,0,6,2,22,6,133824,139,149,0,20,15,2000,-118,1.59
+0,Assault,Regular,80,Victory,Command,154.6,2,0,0,6,4,22,6,59160,89,174,0,107,100,2000,-36,1.06
+0,Control,Regular,80,Victory,Score,252.4,6,360,321,6,5,22,6,130390,106,175,0,149,123,2000,2000,1.83
+150,Assault,Regular,80,Victory,Command,234.4,3,0,0,6,4,22,6,124950,143,249,0,151,101,2000,-27,2.82
+240,Frontier,Regular,0,Victory,Command,322.6,5,0,0,6,5,22,7,133484,105,171,0,129,76,2000,-142,2.04
+0,Assault,Veteran,80,Victory,Command,218.7,4,0,0,5,7,21,6,72760,89,176,0,143,155,2000,-24,1.50
+0,Control,Veteran,80,Victory,Score,262.3,9,360,339,6,5,22,6,138550,105,169,0,158,129,2000,2000,1.83
+150,Assault,Veteran,80,Victory,Command,207.0,4,0,0,6,5,22,6,84660,138,235,0,118,97,2000,-1,2.51
+240,Frontier,Veteran,0,Defeat,Command,525.5,17,0,0,6,7,22,6,114784,67,127,0,306,249,-59,2000,3.12

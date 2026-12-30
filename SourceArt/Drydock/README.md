@@ -1,6 +1,6 @@
 # 北岬装备的模型源文件
 
-[查看 14 项对照](../../output/pdf/NorthCape.pdf) · [看 66 秒实机动作](../../docs/NorthCape/Review.mp4) · [模型表与素材来源](../../docs/素材.md) · [四张原画与提示词](../Concepts/Prompts.md)
+[北岬装备图鉴](../../docs/NorthCape/index.html) · [看 66 秒实机动作](../../docs/NorthCape/Review-web.mp4) · [模型表与素材来源](../../docs/素材.md) · [四张原画与提示词](../Concepts/Prompts.md)
 
 ## 先看一辆坦克
 
@@ -9,7 +9,7 @@
 3. 看[车辆原画](../../Assets/Resources/Concepts/01-Armour.png)中的炮塔外缘和两侧护板，接着看[渲染特写](../../docs/NorthCape/Lancer_proof.png)。装甲靠弧形截面逐层外扩，炮塔下缘和车体之间留出一圈阴影，车首两个吊耳、灯组和侧面的负重轮各有独立形状。
 4. 在游戏主菜单按 C 看原画，按 V 切换旧模型。切回新模型，点「行驶」看履带，再点「射击」看炮管后坐。
 
-**编辑前先另存一份。** 这份 Blender 工程供检查、手工调整和渲染，保留了高精度网格和可动部件。完整人物由 Unity 给骨架配装后生成，请在 Unity 中查看 [Rifle](../../Assets/Resources/Forces/Rifle.prefab) 和 [Grenadier](../../Assets/Resources/Forces/Grenadier.prefab)。
+**编辑前先另存一份。** 这份 Blender 工程供检查、手工调整和渲染，保留了高精度网格和可动部件。完整人物由 Unity 给骨架配装后生成，请在 Unity 中查看 Rifle（本机 `Rifle.prefab`） 和 Grenadier（本机 `Grenadier.prefab`）。
 
 ## 改哪个文件
 
@@ -53,7 +53,7 @@ printf '%s\n' "$dest"
   --python-exit-code 1 -P SourceArt/Drydock/presentation.py -- "$dest" --icon --parade
 ```
 
-生成的 `Parade.png` 是[总图](../../docs/NorthCape/Parade.png)，`FleetMark.png` 对应[应用图标](../../Assets/Art/Drydock/FleetMark.png)。
+生成的 `Parade.png` 是[总图](../../docs/NorthCape/Parade.png)，`FleetMark.png` 是早期图标。当前使用[潮门图标](../../Assets/Art/Drydock/ColdStrait.png)。
 
 ## 看模型时常用的五个词
 

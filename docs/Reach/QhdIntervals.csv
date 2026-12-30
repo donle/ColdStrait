@@ -1,0 +1,5 @@
+run,interval,at,ms,afterOrders,beforeCamera,afterCamera,end,input,orderMs,simMs,sceneMs,hudMs,shots,zoom,focused
+mass,mass,0.167,14.112,0.008,0.894,2.328,2.360,11.111,0.000,2.326,0.410,0.039,11-12,51.0,True
+industry,industry,1.372,17.033,0.006,1.085,2.338,2.401,7.505,0.000,8.817,0.416,0.039,5-7,144.0,True
+industry,industry,11.475,19.804,0.006,0.859,2.282,2.315,7.665,0.000,11.191,0.508,0.054,9-9,16.0,True
+industry,industry,21.848,25.217,0.007,0.654,1.904,1.934,21.549,0.000,1.503,1.827,0.034,8-10,20.0,True

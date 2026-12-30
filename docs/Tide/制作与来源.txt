@@ -1,0 +1,54 @@
+寒峡行动    /    潮门三角洲                                    0.5.0
+
+设计与制作
+
+本作使用 Unity 6000.7.1f1 和 Universal Render Pipeline 17.7。
+潮门三角洲的五河、内海、外海、道路、桥梁、浅滩、分矿和地形由本项目生成。
+燕鸥、箭鲨、镇海、海象、船坞、采油台、浮式炮台与浮标为项目自制模型。
+舰船、平台、甲板附件和不同细节层级在 Blender 中制作，战斗场景在 Unity 中渲染。
+水面使用海岸与水深数据控制波纹、浅水和浪线。船尾水迹、弹着水花与沉没由游戏驱动。
+陆军、建筑和关卡沿用本项目先前制作的车辆、兵营、步兵配件和战场素材。
+桌面图标、主菜单与战役插画使用 ImageGen 制作。简体中文优先使用系统字体。
+后备字体 Cold Strait UI 基于 Noto Sans SC 的字形子集制作。
+原始字体著作权归 Adobe 所有，遵循 SIL Open Font License 1.1。
+完整许可随成品保存在 StreamingAssets/Notices/ColdStraitUI-OFL.txt。
+游戏沿用以 Sound 生成的原创配乐与音效。海浪、螺旋桨、发射和落水声由程序合成。
+
+离线手册
+
+海图、舰艇、战场和装备图取自本项目。海岸地块、登陆点、下水点和至十处油田的
+参考航线由游戏地形与寻路程序导出。部署图按水域格点、开局船坞与炮舰射程绘制射界。
+战斗中只计算可见设施。舰艇避让、建筑和敌情会改变实际航程。
+手册只在本机运行。复制开局码可带入游戏，不会写入存档。
+
+演示影片由独立程序按固定步长渲染，使用游戏内的动作、模型和画面。
+前七个镜头通过对战指令演示，剪去了部分等待。桥面交会和内海交火使用预置部队。
+音轨按游戏事件时间从项目音效混合，不含配乐。影片帧率与运行性能分别测量。
+
+人物、动作与步枪
+
+源码默认使用项目的原创步兵和关节动作。以下是本机可选的高细节人物与动作。
+此前录制的演示可能呈现这套模型。素材来自 Unity Asset Store。
+Survivalist character — Slayver
+https://assetstore.unity.com/packages/3d/characters/survivalist-character-181470
+
+Human Soldier Animations FREE — Kevin Iglesias
+https://assetstore.unity.com/packages/3d/animations/human-soldier-animations-free-340690
+
+Rifle HK416 - Free — Gece Studio
+https://assetstore.unity.com/packages/3d/props/guns/rifle-hk416-free-351370
+
+环境
+
+Poly Haven　CC0　https://polyhaven.com/license
+Pine Sapling Small — Rico Cilliers 与 Rob Tuytel
+https://polyhaven.com/a/pine_sapling_small
+
+Rock Moss Set 01 — Kless Gyzen
+https://polyhaven.com/a/rock_moss_set_01
+
+Coast Rocks 03 — Rico Cilliers 与 Rob Tuytel
+https://polyhaven.com/a/coast_rocks_03
+
+Wooden Crate 01 — James Ray Cock
+https://polyhaven.com/a/wooden_crate_01
