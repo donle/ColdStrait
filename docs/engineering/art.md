@@ -46,11 +46,31 @@ python3 tools/subset_font.py "/path/to/NotoSansSC[wght].ttf"
 
 [历史素材清单](../素材.md) 记录了海岸素材、人物包、音频和设定图的来源。Poly Haven 海岸资源保留原作者信息，适用 [Poly Haven 的资产许可](https://polyhaven.com/license)。可选人物包分别遵循原发布者及 [Unity Asset Store 条款](https://unity.com/legal/as-terms)。使用这类素材时，单独检查源文件、派生资源和成品分发的授权范围。
 
-## 首页横幅
+## 首页封面
+
+![寒峡行动封面，坦克与炮舰分列英文标题两侧](../design/Cover.png)
+
+首页以「寒峡行动」作为可选取的中文标题。英文题字和海陆构图由内置 imagegen 编辑生成，画面左侧的坦克取材于[主菜单原画](../../Assets/Resources/Front/Strait.png)，右侧的炮舰、钢桥和油台取材于下方的潮门航道插画。首页的地图、交战和登陆画面来自游戏。桌面图标的生成记录见 [图标设计](../design/icon.md)。
+
+<details>
+<summary>展开查看封面提示词原文</summary>
+
+输入图顺序为 [Tidewatch.png](../design/Tidewatch.png)、[Strait.png](../../Assets/Resources/Front/Strait.png)。
+
+```text
+Use case: typography-led game key art
+Asset type: final, exceptionally wide (3:1 landscape) full-bleed cinematic masthead for an original land-and-sea strategy game. Edit and recomposite the two provided paintings into a single coherent dramatic new panoramic view. Image 1 is the source for the teal armored monitor, its white bow stripe, oil derrick and steel bridge. Image 2 supplies the rugged, realistic main battle tank, lit headlights and snowy mountain atmosphere. Match the source vehicles faithfully. No collage, one environment.
+Composition: an elegant, almost symmetrical theatrical three-part panorama. At far left, a large powerful tank viewed from the front three quarters, driving down a rocky shore throwing spray, its gun points slightly inwards. At far right a large teal armored monitor surge through bright white breaking waves toward the viewer, a steel truss bridge curving away behind the ship. Keep both chunky silhouettes anchored towards the outer edges, together framing a clean central window of stormy deep petrol-blue mist over a winding Nordic strait. Tiny silhouettes of two fast boats with curling wakes at the bottom center for scale. Dramatic jagged snow mountain silhouettes in the upper corners. Rich deep shadows, arctic steel blue with restrained orange sparks, warm reflected sunlight at the sides and tiny amber running lights. Strong, legible shapes. No shooting at one another.
+Typography is the main focus. Centered exactly in the middle, over the dark mist between tank and ship, set these exact English capital letters on ONE single line: "COLD STRAIT". Large tall bold condensed custom industrial sans-serif game logo, broad tracking, premium flat ivory-white ink with a whisper of weathered metal patina, sharply legible even at small sizes. A very thin straight amber hairline beneath the title with a small centered amber compass diamond. The title must have clear space and high contrast, spanning about 50% of the whole canvas width, no overlap from vehicle barrels. No other lettering, badges, numbers, slogans, logos, flags, UI, credits, borders, mockups or watermark. A collectible military epic, composed and hand-painted to the standard of a premium game launch poster. Keep the banner extremely wide.
+```
+
+</details>
+
+## 潮门航道插画
 
 ![潮门航道概念插画](../design/Tidewatch.png)
 
-横幅由内置 imagegen 独立生成，使用油台、钢桥和近岸舰艇表达两条战线。首页配套的开局、登陆、海战与过桥图来自实机画面。桌面图标的生成记录见 [图标设计](../design/icon.md)。
+这张早期横幅由内置 imagegen 生成，用油台、钢桥和近岸舰艇呈现两条战线。
 
 <details>
 <summary>展开查看横幅提示词原文</summary>
