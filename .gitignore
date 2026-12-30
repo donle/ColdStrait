@@ -19,3 +19,51 @@
 *.blend1
 *.log
 .DS_Store
+__pycache__/
+
+# Local audits, rendered films, temporary tooling and generated handbooks
+/output/
+/tmp/
+/docs/**/*.mp4
+!/docs/**/*-web.mp4
+/.agents/skills/
+/.cursor/skills/
+/.github/skills/
+
+# Licensed high-detail rig and the optional representations baked from it.
+# The repository uses the articulated Models/ pair + Front/FieldColumn.asset.
+/Assets/Art/Rifleman/
+/Assets/Art/Rifleman.meta
+/Assets/Resources/Models/Rifleman.prefab*
+/Assets/Resources/Forces/Rifle.prefab*
+/Assets/Resources/Forces/Grenadier.prefab*
+/Assets/Resources/Forces/Icons/Rifle.png*
+/Assets/Resources/Forces/Icons/Grenadier.png*
+/Assets/Resources/Icons/Rifleman.png*
+/Assets/Resources/Front/RifleMarch.asset*
+/Assets/Resources/Front/GrenadierMarch.asset*
+/Assets/Resources/Front/Convoy.asset*
+/Assets/Art/Drydock/FleetMark.png*
+
+# Local configuration and signing identities
+.env
+.env.*
+*.p12
+*.pfx
+*.keystore
+*.mobileprovision
+*.provisionprofile
+*.pem
+*.key
+*.ulf
+*.lic
+*.userprefs
+.vs/
+.vscode/
+.vscode-test/
+*.opendb
+*.VC.db
+*.pdb
+*.mdb
+Thumbs.db
+Desktop.ini

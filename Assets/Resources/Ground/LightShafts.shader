@@ -22,6 +22,7 @@ Shader "Strait/Coastal haze"
                 float4 _Aim;            // xyz normalized axis, w outer cosine
                 float4 _Radiance;       // linear light output, w inverse penumbra width
                 float _Density;
+                float _Steps;
             CBUFFER_END
             float4 vert(float4 p:POSITION) : SV_POSITION { return float4(p.xy*2,0.5,1); }
             // Integrating only over the visible section of a cone prevents discrete
@@ -62,7 +63,8 @@ Shader "Strait/Coastal haze"
                 // Stop at nine metres and early-out on sky, even on an empty edge of the map.
                 float lengthWS=clamp((9.0-hit.y)/max(.1,eye.y),0.0,21.0);
                 if (hit.y < -3 || lengthWS<=0) return 0;
-                const int count=14;
+                // Distant terrain needs fewer integration samples per pixel.
+                int count=(int)clamp(_Steps,4,14);
                 float stepWS=lengthWS/count;
                 float jitter=frac(52.982*frac(dot(floor(pixel.xy),float2(.06711056,.00583715))));
                 float3 p=hit+eye*(stepWS*jitter);
@@ -82,7 +84,12 @@ Shader "Strait/Coastal haze"
                     transmission*=1-alpha;
                     p+=eye*stepWS;
                 }
-                return half4(scatter+beam(hit,eye,lengthWS),1-transmission);
+                // The beam cannot contribute beyond its local influence.
+                float3 offset=hit-_Lamp.xyz;
+                float3 closest=offset+eye*clamp(-dot(offset,eye),0.0,lengthWS);
+                [branch] if(dot(closest,closest)*_Lamp.w<1.0 && _Radiance.r>0.0)
+                    scatter+=beam(hit,eye,lengthWS);
+                return half4(scatter,1-transmission);
             }
             ENDHLSL
         }

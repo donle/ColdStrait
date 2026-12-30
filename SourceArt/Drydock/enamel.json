@@ -1,0 +1,388 @@
+{
+  "chips": [
+    {
+      "name": "Rubber",
+      "colour": "26272a",
+      "enemy": "26272a",
+      "rough": 0.88,
+      "metal": 0,
+      "emit": 0
+    },
+    {
+      "name": "Carbon",
+      "colour": "13191c",
+      "enemy": "13191c",
+      "rough": 0.83,
+      "metal": 0.08,
+      "emit": 0
+    },
+    {
+      "name": "Forged",
+      "colour": "3d4243",
+      "enemy": "3d4243",
+      "rough": 0.55,
+      "metal": 0.58,
+      "emit": 0
+    },
+    {
+      "name": "Graphite",
+      "colour": "515251",
+      "enemy": "515251",
+      "rough": 0.58,
+      "metal": 0.53,
+      "emit": 0
+    },
+    {
+      "name": "Steel",
+      "colour": "777972",
+      "enemy": "777972",
+      "rough": 0.47,
+      "metal": 0.66,
+      "emit": 0
+    },
+    {
+      "name": "Nickel",
+      "colour": "adb0a5",
+      "enemy": "adb0a5",
+      "rough": 0.39,
+      "metal": 0.7,
+      "emit": 0
+    },
+    {
+      "name": "Silver",
+      "colour": "d2ccba",
+      "enemy": "d2ccba",
+      "rough": 0.45,
+      "metal": 0.44,
+      "emit": 0
+    },
+    {
+      "name": "Rail",
+      "colour": "56473a",
+      "enemy": "56473a",
+      "rough": 0.66,
+      "metal": 0.56,
+      "emit": 0
+    },
+    {
+      "name": "Hull",
+      "colour": "36626b",
+      "enemy": "944336",
+      "rough": 0.55,
+      "metal": 0.27,
+      "emit": 0
+    },
+    {
+      "name": "Teal",
+      "colour": "417881",
+      "enemy": "b84b34",
+      "rough": 0.51,
+      "metal": 0.31,
+      "emit": 0
+    },
+    {
+      "name": "Seam",
+      "colour": "24424b",
+      "enemy": "602f2a",
+      "rough": 0.61,
+      "metal": 0.31,
+      "emit": 0
+    },
+    {
+      "name": "Sea",
+      "colour": "588b8c",
+      "enemy": "cf7153",
+      "rough": 0.51,
+      "metal": 0.28,
+      "emit": 0
+    },
+    {
+      "name": "Blue",
+      "colour": "2a5762",
+      "enemy": "803631",
+      "rough": 0.57,
+      "metal": 0.31,
+      "emit": 0
+    },
+    {
+      "name": "Milk",
+      "colour": "eddfba",
+      "enemy": "eddfba",
+      "rough": 0.68,
+      "metal": 0.12,
+      "emit": 0
+    },
+    {
+      "name": "Rebar",
+      "colour": "ae9f89",
+      "enemy": "ae9f89",
+      "rough": 0.89,
+      "metal": 0.02,
+      "emit": 0
+    },
+    {
+      "name": "Stone",
+      "colour": "948d80",
+      "enemy": "948d80",
+      "rough": 0.87,
+      "metal": 0,
+      "emit": 0
+    },
+    {
+      "name": "Lime",
+      "colour": "d0c3ac",
+      "enemy": "d0c3ac",
+      "rough": 0.83,
+      "metal": 0.03,
+      "emit": 0
+    },
+    {
+      "name": "Road",
+      "colour": "69635a",
+      "enemy": "69635a",
+      "rough": 0.82,
+      "metal": 0.04,
+      "emit": 0
+    },
+    {
+      "name": "Ochre",
+      "colour": "cc831e",
+      "enemy": "cc831e",
+      "rough": 0.53,
+      "metal": 0.35,
+      "emit": 0
+    },
+    {
+      "name": "Canary",
+      "colour": "eaa32e",
+      "enemy": "eaa32e",
+      "rough": 0.5,
+      "metal": 0.25,
+      "emit": 0
+    },
+    {
+      "name": "Honey",
+      "colour": "f9c150",
+      "enemy": "f9c150",
+      "rough": 0.51,
+      "metal": 0.31,
+      "emit": 0
+    },
+    {
+      "name": "Clay",
+      "colour": "995128",
+      "enemy": "995128",
+      "rough": 0.68,
+      "metal": 0.41,
+      "emit": 0
+    },
+    {
+      "name": "Bronze",
+      "colour": "b9733f",
+      "enemy": "b9733f",
+      "rough": 0.36,
+      "metal": 0.72,
+      "emit": 0
+    },
+    {
+      "name": "Copper",
+      "colour": "d4934f",
+      "enemy": "d4934f",
+      "rough": 0.35,
+      "metal": 0.65,
+      "emit": 0
+    },
+    {
+      "name": "Glass",
+      "colour": "235366",
+      "enemy": "235366",
+      "rough": 0.21,
+      "metal": 0.44,
+      "emit": 0.16
+    },
+    {
+      "name": "Glint",
+      "colour": "548597",
+      "enemy": "9a5b45",
+      "rough": 0.24,
+      "metal": 0.37,
+      "emit": 0.175
+    },
+    {
+      "name": "Windscreen",
+      "colour": "495570",
+      "enemy": "495570",
+      "rough": 0.25,
+      "metal": 0.45,
+      "emit": 0.025
+    },
+    {
+      "name": "Tea",
+      "colour": "b57837",
+      "enemy": "b57837",
+      "rough": 0.33,
+      "metal": 0.42,
+      "emit": 0.32
+    },
+    {
+      "name": "Amber",
+      "colour": "ffad32",
+      "enemy": "ffad32",
+      "rough": 0.3,
+      "metal": 0.2,
+      "emit": 1.85
+    },
+    {
+      "name": "Hot",
+      "colour": "ffdd90",
+      "enemy": "ffdd90",
+      "rough": 0.28,
+      "metal": 0.12,
+      "emit": 2.6
+    },
+    {
+      "name": "Safety",
+      "colour": "eb3827",
+      "enemy": "eb3827",
+      "rough": 0.32,
+      "metal": 0.29,
+      "emit": 1.38
+    },
+    {
+      "name": "Cool",
+      "colour": "76dbdc",
+      "enemy": "f68d59",
+      "rough": 0.29,
+      "metal": 0.21,
+      "emit": 0.84
+    },
+    {
+      "name": "Tarp",
+      "colour": "8c7957",
+      "enemy": "8c7957",
+      "rough": 0.91,
+      "metal": 0,
+      "emit": 0
+    },
+    {
+      "name": "Sand",
+      "colour": "b69469",
+      "enemy": "b69469",
+      "rough": 0.9,
+      "metal": 0,
+      "emit": 0
+    },
+    {
+      "name": "OD",
+      "colour": "686444",
+      "enemy": "686444",
+      "rough": 0.73,
+      "metal": 0.12,
+      "emit": 0
+    },
+    {
+      "name": "Pouch",
+      "colour": "4c4c35",
+      "enemy": "4c4c35",
+      "rough": 0.85,
+      "metal": 0.06,
+      "emit": 0
+    },
+    {
+      "name": "Lead",
+      "colour": "636765",
+      "enemy": "636765",
+      "rough": 0.41,
+      "metal": 0.58,
+      "emit": 0
+    },
+    {
+      "name": "Basalt",
+      "colour": "414446",
+      "enemy": "414446",
+      "rough": 0.81,
+      "metal": 0.16,
+      "emit": 0
+    },
+    {
+      "name": "Ore",
+      "colour": "e7ac42",
+      "enemy": "e7ac42",
+      "rough": 0.41,
+      "metal": 0.64,
+      "emit": 0.13
+    },
+    {
+      "name": "OreDark",
+      "colour": "b97d24",
+      "enemy": "b97d24",
+      "rough": 0.51,
+      "metal": 0.49,
+      "emit": 0
+    },
+    {
+      "name": "OreLight",
+      "colour": "f2be53",
+      "enemy": "f2be53",
+      "rough": 0.37,
+      "metal": 0.51,
+      "emit": 0.15
+    },
+    {
+      "name": "Ink",
+      "colour": "22292d",
+      "enemy": "22292d",
+      "rough": 0.68,
+      "metal": 0.22,
+      "emit": 0
+    },
+    {
+      "name": "Oxblood",
+      "colour": "804632",
+      "enemy": "804632",
+      "rough": 0.59,
+      "metal": 0.31,
+      "emit": 0
+    },
+    {
+      "name": "Cloth",
+      "colour": "354446",
+      "enemy": "354446",
+      "rough": 0.83,
+      "metal": 0.04,
+      "emit": 0
+    },
+    {
+      "name": "Vermilion",
+      "colour": "cc613c",
+      "enemy": "cc613c",
+      "rough": 0.53,
+      "metal": 0.16,
+      "emit": 0
+    },
+    {
+      "name": "Shadow",
+      "colour": "202023",
+      "enemy": "202023",
+      "rough": 0.74,
+      "metal": 0.14,
+      "emit": 0
+    },
+    {
+      "name": "Dawn",
+      "colour": "e8d2a6",
+      "enemy": "e8d2a6",
+      "rough": 0.45,
+      "metal": 0.29,
+      "emit": 0.14
+    },
+    {
+      "name": "Saffron",
+      "colour": "eca52b",
+      "enemy": "eca52b",
+      "rough": 0.38,
+      "metal": 0.38,
+      "emit": 0.53
+    }
+  ]
+}

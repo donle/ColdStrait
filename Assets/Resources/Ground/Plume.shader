@@ -41,14 +41,19 @@ Shader "Strait/Plume"
                 half r=dot(i.uv,i.uv);
                 half f=saturate(1-r);
                 half4 c=i.color;
+                // Swirling edges break up circular billboards, including at close zoom.
+                float2 p=i.uv*2.37+float2(.17,-.39)*_Time.y;
+                half eddy=noise(p+.49*noise(p*2.3));
+                half curl=eddy*.51h+noise(p*2.64+eddy)*.29h+noise(p*6.38-eddy)*.20h;
                 if(_Glow>0){
-                    c.rgb*=(_Glow*f);
-                    c.a*=f*f;
+                    half core=saturate((curl-.27h)*2.27h+.19h*f);
+                    half envelope=smoothstep(.18h,.77h,f*.61h+curl*.87h-.139h);
+                    c.rgb*=lerp(half3(1,.34,.083),half3(1,.87,.68),core*core)*(_Glow*f);
+                    c.a*=f*envelope*(.098h+core*core*.94h);
                 } else {
-                    half curl=noise(i.uv*3.3)*.66+noise(i.uv*8.7)*.34;
-                    half shade=saturate(.36+.44*curl+.18*i.uv.y);
-                    c.rgb*=.39+shade*_MainLightColor.rgb*.45;
-                    c.a*=saturate(f*1.9-.82+curl)*f;
+                    half shade=saturate(.21h+.73h*curl+.16h*i.uv.y);
+                    c.rgb*=.31h+shade*_MainLightColor.rgb*.49h;
+                    c.a*=smoothstep(.29h,.88h,f*.69h+curl*.9h-.106h)*sqrt(f);
                 }
                 return c;
             }

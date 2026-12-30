@@ -8653,7 +8653,7 @@ MonoBehaviour:
   startingFunds: 2950
   secondsToFirstWave: 85
   simulationSpeed: 1
-  cameraHeight: 14
+  cameraHeight: 22
   panSpeed: 27
   TouchControls: 0
 --- !u!4 &273511209

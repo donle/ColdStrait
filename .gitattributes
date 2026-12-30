@@ -1,0 +1,39 @@
+# Keep Unity YAML and script diffs readable on Windows and macOS.
+* text=auto
+*.cs text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.cjs text eol=lf
+*.js text eol=lf
+*.shader text eol=lf
+*.hlsl text eol=lf
+*.mat text eol=lf
+*.prefab text eol=lf
+*.unity text eol=lf
+*.meta text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.blend binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.exr binary
+*.ttf binary
+*.wav binary
+*.bytes binary
+*.fjmesh binary
+*.fbx binary
+*.pdf binary
+*.mesh binary
+Assets/Resources/Front/FieldColumn.asset binary
+
+# Unity writes a space after empty YAML values. Keep its exact serialization.
+*.meta whitespace=-blank-at-eol
+*.asset whitespace=-blank-at-eol
+*.unity whitespace=-blank-at-eol
+*.mat whitespace=-blank-at-eol
+*.prefab whitespace=-blank-at-eol
+# Keep the upstream notice byte-for-byte intact.
+Assets/StreamingAssets/Notices/ColdStraitUI-OFL.txt -text whitespace=-blank-at-eol
